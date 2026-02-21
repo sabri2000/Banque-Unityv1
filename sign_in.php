@@ -1,5 +1,4 @@
 <?php 
-    // Inclure le header après les styles
     include 'sign_in_process.php';
     include 'includes/header.php'; 
     
@@ -13,6 +12,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Banque Unity - Inscription</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <style>
         /* RESET ET STRUCTURE GLOBALE */
         * {
@@ -182,7 +183,7 @@
                     </div>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" class="form-control" required>
+                        <input type="text" id="email" name="email" class="form-control" required>
                         <span style="color:red"><?php echo $email_error ?? ""; ?></span>
                     </div>
                     <div class="form-group">
@@ -190,16 +191,40 @@
                         <input type="text" id="CIN" name="CIN" class="form-control" required>
                         <span style="color:red"><?php echo $CIN_error ?? ""; ?></span>
                     </div>
-                    <div class="form-group">
-                        <label for="password">Mot de passe</label>
-                        <input type="password" id="password" name="password" class="form-control" required>
+                     <div class="form-group" style="position: relative; ">
+                        <label for="password">MOT DE PASSE</label>
+                        <input type="password" id="password" name="password" class="form-control">
                         <span style="color:red"><?php echo $password_error ?? ""; ?></span>
+                         <button type="button" 
+                                id="togglePassword"
+                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">
+                         <i class="fa fa-eye"></i>
+                        </button>
                     </div>
-                    <div class="form-group">
+
+                    <script>
+                    const toggleBtn = document.getElementById('togglePassword');
+                    const passwordInput = document.getElementById('password');
+
+                    toggleBtn.addEventListener('click', function() {
+                        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                        passwordInput.setAttribute('type', type);
+                        
+                        // Changer l'icône
+                        this.innerHTML = type === 'password' ? '<i class="fa fa-eye"></i>' : '<i class="fa fa-eye-slash"></i>';
+                    });
+                    </script>
+                    <div class="form-group" style="position: relative;">
                         <label for="repassword">Confirmer le mot de passe</label>
-                        <input type="password" id="repassword" name="repassword" class="form-control" required>
+                        <input type="repassword" id="repassword" name="repassword" class="form-control">
                         <span style="color:red"><?php echo $repassword_error ?? ""; ?></span>
+                         <button type="button" 
+                                id="togglePassword"
+                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">
+                         <i class="fa fa-eye"></i>
+                        </button>
                     </div>
+
                     <div class="form-group">
                         <label for="phone">Numéro de Téléphone</label>
                         <input type="text" id="phone" name="phone" class="form-control" required>

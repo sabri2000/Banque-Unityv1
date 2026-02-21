@@ -9,7 +9,8 @@ include 'includes/header.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo isset($page_title) ? $page_title : 'Banque Unity'; ?></title>
-    <!-- Ajoutez le CSS ici -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
     <style>
        
     /* Correction pour le layout global */
@@ -133,17 +134,37 @@ include 'includes/header.php';
         <section class="login-section">
             <div class="login-container">
                 <h2 class="login-title">Connexion</h2>
-                <form action="login_process.php" method="POST">
+                <form action="" method="POST">
                     <div class="form-group">
                         <label for="email">EMAIL</label>
-                        <input type="email" id="email" name="email" class="form-control">
+                        <input type="text" id="email" name="email" class="form-control">
                         <span style="color:red"><?php echo $email_error ?? ""; ?></span>
                     </div>
-                    <div class="form-group">
+                    <div class="form-group" style="position: relative; ">
                         <label for="password">MOT DE PASSE</label>
                         <input type="password" id="password" name="password" class="form-control">
                         <span style="color:red"><?php echo $password_error ?? ""; ?></span>
+                         <button type="button" 
+                                id="togglePassword"
+                        style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer;">
+                         <i class="fa fa-eye"></i>
+                        </button>
                     </div>
+
+                    <script>
+                    const toggleBtn = document.getElementById('togglePassword');
+                    const passwordInput = document.getElementById('password');
+
+                    toggleBtn.addEventListener('click', function() {
+                        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                        passwordInput.setAttribute('type', type);
+                        
+                        // Changer l'icône
+                        this.innerHTML = type === 'password' ? '<i class="fa fa-eye"></i>' : '<i class="fa fa-eye-slash"></i>';
+                    });
+                    </script>
+
+
                     <button type="submit" class="btn">SE CONNECTER</button>
                 </form>
                 <div class="login-links">

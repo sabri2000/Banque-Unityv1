@@ -1,4 +1,5 @@
 <?php 
+  include '2FA_process.php';
 include 'includes/header.php'; 
 ?>
 <!DOCTYPE html>
@@ -203,12 +204,11 @@ include 'includes/header.php';
                     Un code de vérification a été envoyé à votre email. Veuillez le saisir ci-dessous.
                 </div>
                 
-                <form action="2FA_process.php" method="POST">
+                <form action="" method="POST">
                     <div class="form-group">
                         <label for="code">Code de vérification</label>
                         <input type="text" id="code" name="code" class="form-control" 
-                               maxlength="6" required
-                               pattern="[0-9]{6}" title="Saisissez les 6 chiffres reçus">
+                               maxlength="6" >
                         <span style="color:red"><?php echo $code_error ?? ""; ?></span>
                     </div>
                     
@@ -225,7 +225,7 @@ include 'includes/header.php';
 
     <?php 
     include 'includes/footer.php'; 
-    include '2FA_process.php';
+  
     ?>
 </body>
 </html>

@@ -3,86 +3,245 @@ session_start();
 
 include "send_mailer.php";
 require_once "includes/config.php";
-$email_error="";
-$password_error="";
 
+// Initialisation des variables
+$email_error = "";
+$password_error = "";
+$ip = $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN';
 
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-         
-         //  Vérification CSRF
+// Configuration du rate limiting
+$max_attempts = 5;
+$time_wait = 30 * 60;      // 30 minutes
+$time_5_attempts = 5 * 60; // 5 minutes
+
+// Récupération des données de session
+$nbr_attempts = $_SESSION['nbr_attempts'] ?? 0;
+$time_to_retry = $_SESSION['time_to_retry'] ?? 0;
+$status = $_SESSION['status'] ?? "";
+$time_1st_attempts = $_SESSION['time_1st_attempts'] ?? time();
+
+// VÉRIFICATION DU BLOCAGE (DOIT ÊTRE AVANT TOUT)
+if ($status == "blocked") {
+    if ($time_to_retry > time()) {
+        $time_left = $time_to_retry - time();
+        echo "il vous reste $time_left secondes pour réessayer le login";
+        echo "Vous êtes bloqué...";
+        
+        log_security('LOGIN_RATE_LIMITED', [
+            'blocked_until' => $time_to_retry,
+            'remaining_time' => $time_left
+        ]);
+        
+        exit();
+    } else {
+        // Déblocage automatique
+        log_security('RATE_LIMIT_AUTO_UNBLOCKED', [
+            'blocked_until_was' => $time_to_retry
+        ]);
+        
+        $nbr_attempts = 0;
+        $_SESSION['nbr_attempts'] = 0;
+        unset($_SESSION['status']);
+        unset($_SESSION['time_to_retry']);
+        $time_1st_attempts = time();
+        $_SESSION['time_1st_attempts'] = $time_1st_attempts;
+    }
+}
+
+// Réinitialisation si plus de 5 minutes depuis la première tentative
+if ($nbr_attempts > 0 && (time() - $time_1st_attempts) > $time_5_attempts) {
+    log_security('RATE_LIMIT_WINDOW_RESET', [
+        
+        'attempts_reset_from' => $nbr_attempts,
+        'time_since_first_attempt' => time() - $time_1st_attempts
+    ]);
+    
+    $nbr_attempts = 0;
+    $_SESSION['nbr_attempts'] = 0;
+    $time_1st_attempts = time();
+    $_SESSION['time_1st_attempts'] = $time_1st_attempts;
+}
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    
+    // Validation des champs
     if (empty(trim($_POST["email"]))) {
         $email_error = "L'email est obligatoire !";
+        log_security('LOGIN_ATTEMPT_EMPTY_EMAIL');
     } elseif (!filter_var($_POST["email"], FILTER_VALIDATE_EMAIL)) {
         $email_error = "Format email invalide !";
+        log_security('LOGIN_ATTEMPT_INVALID_EMAIL_FORMAT', [
+           
+            'email' => $_POST["email"]
+        ]);
     }
-     if (empty(trim($_POST["password"]))) {
+    
+    if (empty(trim($_POST["password"]))) {
         $password_error = "Le mot de passe est obligatoire !";
+        log_security('LOGIN_ATTEMPT_EMPTY_PASSWORD');
     } elseif (strlen($_POST["password"]) < 8) {
         $password_error = "Le mot de passe doit contenir au moins 8 caractères !";
+        log_security('LOGIN_ATTEMPT_PASSWORD_TOO_SHORT' );
     }
     
-    
-    
-    $count=$pdo->prepare("SELECT COUNT(*) FROM users 
-            WHERE email= :email ") ; 
-            $count->execute([':email' => $_POST["email"]]);
-            $user_count=$count->fetchColumn();
-             if ($user_count== 0)  {
-            $email_error=" cet email ne correspond à aucun utilisateur  ";
-            }else 
-            {$stmt = $pdo->prepare("SELECT * FROM users WHERE email = :email");
-             $stmt->execute([':email' => $_POST["email"]]);
-             $user=$stmt->fetch() ;  #Retourne son mot de passe hashé (stocké en base)
-             #$user : Vérifie si un utilisateur avec cet email existe
-            if(!$user  || !password_verify($_POST["password"], $user["password"])) {  #password_verify() : Compare le mot de passe saisi avec le hash stocké
-               $password_error=" ce mot de passe est incorrect  ";
+    // Si validation réussie
+    if (empty($email_error) && empty($password_error)) {
+        
+        // Vérification de l'existence de l'utilisateur
+        $count = $pdo->prepare("SELECT COUNT(*) FROM users WHERE email = :email");
+        $count->execute([':email' => $_POST["email"]]);
+        $user_count = $count->fetchColumn();
+        
+        if ($user_count == 0) {
+            // CORRECTION : Variable bien définie
+            $error_message = "Cet email ne correspond à aucun utilisateur";
+            
+            log_security('LOGIN_FAILED_USER_NOT_FOUND', [
+               
+                'email' => $_POST["email"],
+                'attempts' => $nbr_attempts + 1
+            ]);
+            
+            $nbr_attempts++;
+            $_SESSION['nbr_attempts'] = $nbr_attempts;
+            
+            if ($nbr_attempts == 1) {
+                $time_1st_attempts = time();
+                $_SESSION['time_1st_attempts'] = $time_1st_attempts;
             }
-    }
-
-// si on a pas acceder au bloc else le $user sera pas défini 
-if ( empty($email_error) && empty($password_error) ){
-      // GÉNÉRER UN CODE DE VÉRIFICATION
-        $verification_code = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
-        
-        // STOCKER EN SESSION
-        $_SESSION['verification_code'] = $verification_code;
-        $_SESSION['user_temp'] = $user;  // Stocker temporairement l'utilisateur
-        
-        // PRÉPARER L'EMAIL
-        $to = $user['email'];
-        $subject = "Votre code de vérification CyberShield AI";
-        $body = "
-            <h2>Vérification en deux étapes</h2>
-            <p>Bonjour " . htmlspecialchars($user['nom_proprietaire']) . ",</p>
-            <p>Votre code de vérification pour vous connecter à Shine est :</p>
-            <h1 style='color: #1ed1e9; font-size: 32px;'>$verification_code</h1>
-            <p>Ce code est valide pendant 10 minutes.</p>
-            <p>Si vous n'avez pas demandé cette connexion, veuillez ignorer cet email.</p>
-            <hr>
-            <p>Cordialement,<br>L'équipe Shine</p>
-        ";
-        
-        //  ENVOYER L'EMAIL
-        if (send_email($to, $subject, $body)) {
-            // Rediriger vers la page de saisie du code
-            header("Location: 2FA.php");
-            exit();
+            
+            $attempts_left = $max_attempts - $nbr_attempts;
+            if ($attempts_left > 0) {
+                $error_message .= " (Essais restants : $attempts_left)";
+            }
+            $email_error = $error_message;
+            
         } else {
-            $email_error = "Erreur d'envoi du code. Veuillez réessayer.";
+            // Récupération de l'utilisateur
+            $stmt = $pdo->prepare("SELECT * FROM users WHERE email = :email");
+            $stmt->execute([':email' => $_POST["email"]]);
+            $user = $stmt->fetch();
+            
+            // Vérification du mot de passe
+            if (!$user || !password_verify($_POST["password"], $user["password"])) {
+                $email_error = "Email ou mot de passe incorrect";
+                $password_error = "Email ou mot de passe incorrect";
+                
+                log_security('LOGIN_FAILED_INVALID_PASSWORD', [
+                    'email' => $_POST["email"],
+                    'attempts' => $nbr_attempts + 1
+                ]);
+                
+                $nbr_attempts++;
+                $_SESSION['nbr_attempts'] = $nbr_attempts;
+                
+                if ($nbr_attempts == 1) {
+                    $time_1st_attempts = time();
+                    $_SESSION['time_1st_attempts'] = $time_1st_attempts;
+                }
+                
+                $attempts_left = $max_attempts - $nbr_attempts;
+                if ($attempts_left > 0) {
+                    $password_error .= " (Essais restants : $attempts_left)";
+                }
+                
+                // VÉRIFICATION DU BLOCAGE
+                if ($nbr_attempts >= $max_attempts) {
+                    $time_last_attempts = time();
+                    $time_gap = $time_last_attempts - $time_1st_attempts;
+                    
+                    if ($time_gap <= $time_5_attempts) {
+                        $status = "blocked";
+                        $time_to_retry = time() + $time_wait;
+                        
+                        $_SESSION['status'] = $status;
+                        $_SESSION['time_to_retry'] = $time_to_retry;
+                        $_SESSION['time_1st_attempts'] = $time_1st_attempts;
+                        $_SESSION['nbr_attempts'] = $nbr_attempts;
+                        
+                        log_security('ACCOUNT_BLOCKED_RATE_LIMIT', [
+                            'email' => $_POST["email"],
+                            'attempts' => $nbr_attempts,
+                            'time_gap' => $time_gap,
+                            'blocked_until' => $time_to_retry
+                        ]);
+                        
+                        echo "Vous avez dépassé le nombre maximum de tentatives. Compte bloqué pour 30 minutes.";
+                    } else {
+                        // Réinitialisation si la fenêtre de 5 minutes est dépassée
+                        $nbr_attempts = 1;
+                        $_SESSION['nbr_attempts'] = 1;
+                        $time_1st_attempts = time();
+                        $_SESSION['time_1st_attempts'] = $time_1st_attempts;
+                        
+                        log_security('RATE_LIMIT_WINDOW_EXPIRED_RESET', [
+                            'email' => $_POST["email"],
+                            'old_attempts' => $max_attempts,
+                            'new_attempts' => 1
+                        ]);
+                    }
+                }
+                
+            } else {
+                // AUTHENTIFICATION RÉUSSIE
+                
+                log_security('LOGIN_ATTEMPT_SUCCESSFUL', [
+                    'email' => $_POST["email"],
+                    '2fa_required' => true
+                ]);
+                
+                // RÉINITIALISER LES COMPTEURS (réussite)
+                unset($_SESSION['nbr_attempts']);
+                unset($_SESSION['time_1st_attempts']);
+                unset($_SESSION['status']);
+                unset($_SESSION['time_to_retry']);
+                
+                // Génération du code 2FA
+                $verification_code = str_pad(random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+                
+                // Stockage en session
+                $_SESSION['verification_code'] = $verification_code;
+                $_SESSION['user_temp'] = $user;
+                $_SESSION['verification_code_time'] = time();
+                
+                // Préparation de l'email
+                $to = $user['email'];
+                $subject = "Votre code de vérification CyberShield AI";
+                $body = "
+                    <h2>Vérification en deux étapes</h2>
+                    <p>Bonjour " . htmlspecialchars($user['nom_proprietaire']) . ",</p>
+                    <p>Votre code de vérification pour vous connecter à Banque Unity est :</p>
+                    <h1 style='color: #1ed1e9; font-size: 32px;'>$verification_code</h1>
+                    <p>Ce code est valide pendant 10 minutes.</p>
+                    <p>Si vous n'avez pas demandé cette connexion, veuillez ignorer cet email.</p>
+                    <hr>
+                    <p>Cordialement,<br>L'équipe Banque Unity</p>
+                ";
+                
+                // Envoi de l'email
+                if (send_email($to, $subject, $body)) {
+                    log_security('2FA_CODE_SENT', [
+                        'email_sent_to' => $to
+                    ]);
+                    
+                    header("Location: 2FA.php");
+                    exit();
+                } else {
+                    log_error('EMAIL_SEND_FAILED', "Failed to send 2FA code");
+                    $email_error = "Erreur d'envoi du code. Veuillez réessayer.";
+                    
+                    log_security('2FA_EMAIL_SEND_FAILED', [
+                        'error' => 'Email delivery failed'
+                    ]);
+                }
+            }
         }
-    
-    // Session vulnérable (pas de régénération d'ID)
-    $_SESSION['id'] = $user['id'];
-    $_SESSION['nom_proprietaire'] = $user['nom_proprietaire'];
-    $_SESSION['email'] = $user['email'];
-   
-    
-    // Redirection vulnérable (pas de validation)
-    //header("Location: index.php");
-    //exit();
-} else {
-    echo "Identifiants incorrects. <a href='login.php'>Réessayer</a>";
-}
-    
+    } else {
+        log_security('LOGIN_VALIDATION_FAILED', [
+            'email_error' => !empty($email_error),
+            'password_error' => !empty($password_error),
+            'email' => $_POST["email"] ?? 'not_provided'
+        ]);
+    }
 }
 ?>

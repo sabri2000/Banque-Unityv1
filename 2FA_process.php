@@ -1,33 +1,109 @@
 <?php
 session_start();
-
+require_once "includes/config.php";   
 //  VÉRIFIER SI LE CODE ET L'UTILISATEUR TEMPORAIRE EXISTENT
 if (!isset($_SESSION['verification_code']) || !isset($_SESSION['user_temp'])) {
+
+     log_security('2FA_SESSION_INVALID', [
+        'session_id' => session_id(),
+        'has_code' => isset($_SESSION['verification_code']),
+        'has_user_temp' => isset($_SESSION['user_temp'])
+    ]);
+
     header("Location: login.php"); // Redirigez vers votre page de login
     exit();
 }
 
-$error = "";
+$code_error = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     // Vérifier si 'code' existe dans POST
-    if (!isset($_POST["code"]) || empty($_POST["code"])) {
-        $error = "Veuillez entrer le code de vérification";
-    } elseif ($_POST["code"] != $_SESSION['verification_code']) {
-        $error = "Code incorrect. Veuillez réessayer.";
+    if (empty($_POST["code"])) {
+        $code_error = "Veuillez entrer le code de vérification";
+        //--LOGS---
+         log_security('2FA_NO_CODE', [
+            'user_temp_id' => $_SESSION['user_temp']['id'] ?? 'unknown',
+            'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown'
+        ]);
+       
+    } elseif ($_POST["code"] != $_SESSION['verification_code'] 
+                || !ctype_digit($_POST["code"])
+                || !preg_match('/^[0-9]{6}$/', $_POST["code"])) {
+       $code_error = "Code incorrect. Veuillez réessayer.";
+        $code_entered = $_POST["code"] ;
+        log_security('2FA_FAILED', [
+            'user_temp_id' => $_SESSION['user_temp']['id'],
+                'attempted_code_partial' => substr($code_entered, 0, 2) . '***',
+                'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown'
+                  ]);
+    
+    
     } else {
+        //-----LOGS----
+         log_security('2FA_SUCCESS', [
+            'user_id' => $_SESSION['user_temp']['id'],
+            'ip' => $_SERVER['REMOTE_ADDR'] ?? 'unknown'
+        ]);
+
         // Code correct - connecter l'utilisateur
         $_SESSION['id'] = $_SESSION['user_temp']['id'];
         $_SESSION['nom_proprietaire'] = $_SESSION['user_temp']['nom_proprietaire'];
         $_SESSION['email'] = $_SESSION['user_temp']['email'];
         
+        //--Logs---
+         log_auth('LOGIN', $_SESSION['id'], true, '2FA successful');
+
+         
+        // Vérifier si l'utilisateur a déjà un compte
+            $check_compte = $pdo->prepare("SELECT COUNT(*) FROM compte WHERE id_user = ?");
+            $check_compte->execute([$_SESSION['id']]);
+            $has_compte = $check_compte->fetchColumn();
+            
+            // Si pas de compte, en créer un
+            if (!$has_compte) {
+                $solde = 0; // Solde initial
+                
+                for ($i = 0; $i < 1000; $i++) {
+                    // Générer RIB de 24 chiffres
+                    $RIB = '3000100001' . 
+                        sprintf('%011d', mt_rand(0, 99999999999)) . 
+                        sprintf('%03d', mt_rand(0, 97));
+                    
+                    // Vérifier si le RIB existe déjà
+                    $check = $pdo->prepare("SELECT RIB FROM compte WHERE RIB = ?");
+                    $check->execute([$RIB]);
+                    
+            // Si le RIB existe déjà, continuer pour en générer un nouveau
+            if ($check->fetch()) {
+                continue ;
+            }
+            $id_user=$_SESSION['id'];
+            // RIB unique, on l'insère
+            $sqlstate_2 = $pdo->prepare("INSERT INTO compte (id_compte,id_user,RIB,solde) VALUES(null,?,?,?)");
+            $sqlstate_2->execute([$id_user, $RIB, $solde]); 
+
+            //---Logs------
+            log_security('ACCOUNT_CREATED', [
+                    'user_id' => $_SESSION['id'],
+                    'rib_partial' => substr($RIB, -4),
+                    'initial_balance' => $solde
+                ]);
+            break;
+        }
+    }
         // Nettoyer les données temporaires
+        $user_data = $_SESSION['user_temp'];
         unset($_SESSION['verification_code']);
         unset($_SESSION['user_temp']);
         
         // Régénérer l'ID de session pour plus de sécurité
         session_regenerate_id(true);
-        
+
+    $_SESSION['id'] = $user_data['id'];
+    $_SESSION['nom_proprietaire'] = $user_data['nom_proprietaire'];
+    $_SESSION['email'] = $user_data['email'];
+
+    
         header("Location: Dashboard.php");
         exit();
     }
@@ -43,7 +119,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         
             include "send_mailer.php";
             $to = $_SESSION['user_temp']['email'];
-            $subject = "Nouveau code de vérification Shine";
+            $subject = "Nouveau code de vérification Banque Unity";
             $body = "
                 <h2>Nouveau code de vérification</h2>
                 <p>Bonjour " . htmlspecialchars($_SESSION['user_temp']['nom_proprietaire']) . ",</p>
@@ -51,7 +127,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 <h1 style='color:#e91e63; font-size: 32px;'>$new_code</h1>
                 <p>Ce code est valide pendant 10 minutes.</p>
                 <hr>
-                <p>Cordialement,<br>L'équipe Shine</p>
+                <p>Cordialement,<br>L'équipe Banque Unity</p>
             ";
             
             if (send_email($to, $subject, $body)) {
@@ -63,60 +139,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     
 } 
 
-// Configuration Twilio
- function send_sms_twilio($to, $message) {
-    try {
-        // Inclure Twilio
-        require_once '/vendor/twilio/sdk/src/Twilio/autoload.php';
-        
-        // Vos identifiants Twilio (à mettre dans un fichier de config séparé)
-        $sid = 'USf4f4f9e963c00a842ea734d575b1cb72';  // Votre Account SID
-        $token = 'BBE3FXEKLGABQ72SY5X5LJRN';  // Votre Auth Token
-        $twilio_number = '+2120621297319';  // Votre numéro Twilio français
-        
-        // Créer le client Twilio
-        $client = new Twilio\Rest\Client($sid, $token);
-        
-        // Envoyer le SMS
-        $message = $client->messages->create(
-            $to,  // Numéro du destinataire
-            [
-                'from' => $twilio_number,  // Votre numéro Twilio
-                'body' => $message  // Le message
-            ]
-        );
-        
-        // Retourner l'ID du message si succès
-        return $message->sid ?: true;
-        
-    } catch (Exception $e) {
-        // Journaliser l'erreur
-        error_log("Erreur Twilio: " . $e->getMessage());
-        return false;
-    }
-}
- $message = "Votre code de vérification Shine : $verification_code\nCe code expire dans 10 minutes.";
-// Fonction pour envoyer un code de vérification
-function send_verification_code_sms($phone, $message ) {
-    
-    
-    return send_sms_twilio($phone,$message);
-header('location:sms.php');
-} 
-if (isset($_POST['autre_methode'])){
- 
-  }
-   $phone = $_SESSION['user_temp']['phone'] ?? '';
-            
-            if ($phone) {
-                if (send_verification_code_sms($phone, $message)) {
-                    $success = "Code envoyé par SMS.";
-                } else {
-                    $error = "Erreur d'envoi SMS. Retour à l'email.";
-                    $_SESSION['verification_method'] = 'email';
-                }
-            } else {
-                $error = "Numéro de téléphone non disponible. Retour à l'email.";
-            }
+
 }
 ?>

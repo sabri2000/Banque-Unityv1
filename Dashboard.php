@@ -3,10 +3,34 @@ session_start();
 include 'includes/header.php'; 
 require_once 'includes/config.php';
 if (!isset($_SESSION['id'])) {
+    
+    log_security('UNAUTHORIZED_DASHBOARD_ACCESS', [
+        'session_id' => session_id(),
+        'ip' => $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN'
+        ]);
     header('Location: index.php');
     exit();
 }
 
+log_auth('ACCESS_DASHBOARD', $_SESSION['id'], true);
+
+log_security('DASHBOARD_ACCESS', [
+    'user_id' => $_SESSION['id'],
+    'ip' => $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN',
+]);
+
+$id = $_SESSION['id'];
+$stmt = $pdo-> prepare('SELECT * FROM users WHERE id = ?');
+$stmt -> execute([$id]);
+$user = $stmt -> fetch(PDO::FETCH_ASSOC);
+
+if(!$user){
+    log_error('SQL',"utilisateurs non trouvé pour ID: $id",[
+            'user_id' => $id,
+            'query' => 'SELECT * FROM users WHERE id = ?'
+
+    ]);
+}
 
 ?>
 <!DOCTYPE html>
@@ -438,16 +462,6 @@ if (!isset($_SESSION['id'])) {
                         </a>
                     </div>
                     <div class="action-card">
-                        <div class="action-icon">↓</div>
-                        <h3>Dépôts </h3>
-                        <p>Argent entrant</p>
-                    </div>
-                    <div class="action-card">
-                        <div class="action-icon">↑</div>
-                        <h3>Retraits</h3>
-                        <p>Argent sortant</p>
-                    </div>
-                    <div class="action-card">
                         <div class="action-icon">💳</div>
                         <h3>Paiements par carte</h3>
                         <p>Paiements en utilisons la carte</p>
@@ -459,32 +473,59 @@ if (!isset($_SESSION['id'])) {
             <div class="transactions-section">
                 <div class="transactions-header">
                     <h2 class="section-title">Activité récente</h2>
-                    <a href="#" class="view-all">Voir tout l'historique →</a>
+                    <a href="historique_trans.php" class="view-all">Voir tout l'historique →</a>
                 </div>
                 
-                <?php if (!empty($transactions)): ?>
-                    <table class="transactions-table">
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Description</th>
-                                <th>Montant</th>
-                                <th>Statut</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ($transactions as $transaction): ?>
-                                <tr>
-                                    <td class="transaction-date"><?php echo date('d/m/Y', strtotime($transaction['date'])); ?></td>
-                                    <td class="transaction-description"><?php echo htmlspecialchars($transaction['description']); ?></td>
-                                    <td class="transaction-amount <?php echo $transaction['montant'] > 0 ? 'credit' : 'debit'; ?>">
-                                        <?php echo ($transaction['montant'] > 0 ? '+' : '') . number_format($transaction['montant'], 2, ',', ' '); ?> €
-                                    </td>
-                                    <td>
-                                        <span class="transaction-status status-completed">● Comptabilisé</span>
-                                    </td>
-                                </tr>
-                            <?php endforeach; ?>
+                <?php 
+    try {
+        $stmt3 = $pdo->prepare("  SELECT * FROM transactions 
+                                WHERE id_Expediteur = ? OR id_Destinataire = ?
+                                ORDER BY date_virement DESC 
+                                LIMIT 5");
+        $stmt3->execute([$id, $id]);
+        $transactions = $stmt3->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        log_error('SQL_TRANSACTIONS', $e->getMessage());
+        $transactions = [];
+    }
+    
+    if (!empty($transactions)): ?>
+        <table class="transactions-table">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Description</th>
+                    <th>Montant</th>
+                    <th>Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($transactions as $transaction): 
+                    // Déterminer si c'est un crédit (argent reçu) ou un débit (argent envoyé)
+                    $isCredit = ($transaction['id_Destinataire'] == $id);
+                    $montant = $transaction['montant'];
+                    $classeMontant = $isCredit ? 'credit' : 'debit';
+                    $signe = $isCredit ? '+' : '-';
+                ?>
+                    <tr>
+                        <td class="transaction-date"><?php echo date('d/m/Y H:i', strtotime($transaction['date_virement'])); ?></td>
+                        <td class="transaction-description">
+                            <?php 
+                            if ($isCredit) {
+                                echo "Virement reçu";
+                            } else {
+                                echo "Virement envoyé";
+                            }
+                            ?>
+                        </td>
+                        <td class="transaction-amount <?php echo $classeMontant; ?>">
+                            <?php echo $signe . number_format($montant, 2, ',', ' '); ?> €
+                        </td>
+                        <td>
+                            <span class="transaction-status status-completed">● Comptabilisé</span>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
                         </tbody>
                     </table>
                 <?php else: ?>

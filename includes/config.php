@@ -17,6 +17,7 @@ try {
     die("Erreur de connexion: " . $e->getMessage());
 }
 
+require_once __DIR__ . '/logs_functions.php';
 // Pas de protection CSRF
 // Pas de headers de sécurité
 // Pas de configuration de session sécurisée

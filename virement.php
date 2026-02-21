@@ -192,6 +192,11 @@
                     </div>
                     <button type="submit" class="btn">Valider</button>
                 </form>
+                 <?php
+                // NETTOYER les données de session APRÈS affichage
+                unset($_SESSION['form_errors']);
+                unset($_SESSION['form_data']);
+                ?>
             </div>
         </section>
     </main>
