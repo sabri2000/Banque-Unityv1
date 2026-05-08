@@ -1,6 +1,8 @@
 <?php
 session_start();
 require_once 'includes/config.php';
+require_once 'includes/collector/init.php';  // ← AJOUTÉ ICI (ligne 4)
+
 if (!isset($_SESSION['id'])) {
     header('Location: login.php');
     exit();
@@ -19,8 +21,16 @@ try {
     $transactions = [];
 }
 
-?>
+// ============================================
+// AJOUT ICI - Collecte après consultation historique
+// ============================================
+collecte([
+    'attack_type' => 'Normal',
+    'page' => 'historique',
+    'montant' => 0
+]);
 
+?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>

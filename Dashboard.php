@@ -1,17 +1,27 @@
 <?php
 session_start();
-include 'includes/header.php'; 
 require_once 'includes/config.php';
+require_once 'includes/collector/collect.php';
+include 'includes/header.php';
+
+// Vérification authentification
 if (!isset($_SESSION['id'])) {
-    
     log_security('UNAUTHORIZED_DASHBOARD_ACCESS', [
         'session_id' => session_id(),
         'ip' => $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN'
-        ]);
+    ]);
     header('Location: index.php');
     exit();
 }
 
+//  UNE SEULE COLLECTE - PAS DE DOUBLE COLLECTE
+collecte([
+    'attack_type' => 'Normal',
+    'page' => 'dashboard',
+    'montant' => 0
+], 'page_view');
+
+// Logs de sécurité
 log_auth('ACCESS_DASHBOARD', $_SESSION['id'], true);
 
 log_security('DASHBOARD_ACCESS', [
@@ -19,19 +29,36 @@ log_security('DASHBOARD_ACCESS', [
     'ip' => $_SERVER['REMOTE_ADDR'] ?? 'UNKNOWN',
 ]);
 
+// Récupération des données utilisateur
 $id = $_SESSION['id'];
-$stmt = $pdo-> prepare('SELECT * FROM users WHERE id = ?');
-$stmt -> execute([$id]);
-$user = $stmt -> fetch(PDO::FETCH_ASSOC);
+$stmt = $pdo->prepare('SELECT * FROM users WHERE id = ?');
+$stmt->execute([$id]);
+$user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-if(!$user){
-    log_error('SQL',"utilisateurs non trouvé pour ID: $id",[
-            'user_id' => $id,
-            'query' => 'SELECT * FROM users WHERE id = ?'
-
+if (!$user) {
+    log_error('SQL', "Utilisateur non trouvé pour ID: $id", [
+        'user_id' => $id,
+        'query' => 'SELECT * FROM users WHERE id = ?'
     ]);
 }
 
+// Récupération du compte
+$stmt2 = $pdo->prepare("SELECT solde FROM compte WHERE id_user = ? LIMIT 1");
+$stmt2->execute([$id]);
+$compte = $stmt2->fetch(PDO::FETCH_ASSOC);
+
+// Récupération des transactions récentes
+try {
+    $stmt3 = $pdo->prepare("  SELECT * FROM transactions 
+                            WHERE id_Expediteur = ? OR id_Destinataire = ?
+                            ORDER BY date_virement DESC 
+                            LIMIT 5");
+    $stmt3->execute([$id, $id]);
+    $transactions = $stmt3->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    log_error('SQL_TRANSACTIONS', $e->getMessage());
+    $transactions = [];
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -39,6 +66,7 @@ if(!$user){
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tableau de Bord - Banque Unity</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
     <style>
         /* STRUCTURE GLOBALE - DESIGN PROFESSIONNEL */
         * {
@@ -155,11 +183,7 @@ if(!$user){
             font-size: 14px;
         }
         
-        .balance-trend.negative {
-            color: #ef4444;
-        }
-        
-        /* QUICK ACTIONS - DESIGN MODERNE */
+        /* QUICK ACTIONS */
         .quick-actions-section {
             margin-bottom: 40px;
         }
@@ -408,27 +432,19 @@ if(!$user){
             animation: fadeIn 0.4s ease-out;
         }
     </style>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 </head>
 <body>
-    
-    
     <main>
         <div class="container">
             <!-- En-tête du dashboard -->
             <div class="dashboard-header">
                 <div class="user-greeting">
-                    <?php
-                    
-                        $id = $_SESSION['id'];
-                        $stmt = $pdo->prepare("SELECT * FROM users WHERE id = ?");
-                        $stmt->execute([$id]);
-                        $user = $stmt->fetch(PDO::FETCH_ASSOC); 
-                        ?>
-                    <h1>Bonjour, <?php echo htmlspecialchars($user['prenom_proprietaire']); ?></h1>
+                    <h1>Bonjour, <?php echo htmlspecialchars($user['prenom_proprietaire'] ?? 'Utilisateur'); ?></h1>
                     <p>Votre tableau de bord personnel</p>
                 </div>
-               
+                <div class="account-info">
+                    <div class="account-number">RIB: <?php echo htmlspecialchars($compte['rib'] ?? 'Non disponible'); ?></div>
+                </div>
             </div>
             
             <!-- Section Solde -->
@@ -439,12 +455,9 @@ if(!$user){
                         <span>+2.5% ce mois</span>
                     </div>
                 </div>
-                <?php
-                $stmt2 = $pdo->prepare("SELECT solde FROM compte WHERE id_user = ? LIMIT 1");
-                $stmt2->execute([$id]);
-                $compte = $stmt2->fetch(PDO::FETCH_ASSOC); 
-                ?>
-                <div class="balance-amount"><?php echo number_format($compte['solde'], 2, ',', ' '); ?> €</div>
+                <div class="balance-amount">
+                    <?php echo number_format($compte['solde'] ?? 0, 2, ',', ' '); ?> €
+                </div>
                 <div style="color: #64748b; font-size: 14px; margin-top: 8px;">
                     Actualisé en temps réel • Dernière mise à jour aujourd'hui
                 </div>
@@ -454,17 +467,15 @@ if(!$user){
             <div class="quick-actions-section">
                 <h2 class="section-title">Services rapides</h2>
                 <div class="quick-actions">
-                    <div class="action-card">
-                        <a href="virement.php" style="text-decoration: none;"> 
+                    <div class="action-card" onclick="window.location.href='virement.php'">
                         <div class="action-icon">→</div>
                         <h3>Virement</h3>
                         <p>Transférez des fonds vers un autre compte</p>
-                        </a>
                     </div>
-                    <div class="action-card">
+                    <div class="action-card" onclick="window.location.href='carte.php'">
                         <div class="action-icon">💳</div>
                         <h3>Paiements par carte</h3>
-                        <p>Paiements en utilisons la carte</p>
+                        <p>Paiements en utilisant la carte</p>
                     </div>
                 </div>
             </div>
@@ -476,56 +487,38 @@ if(!$user){
                     <a href="historique_trans.php" class="view-all">Voir tout l'historique →</a>
                 </div>
                 
-                <?php 
-    try {
-        $stmt3 = $pdo->prepare("  SELECT * FROM transactions 
-                                WHERE id_Expediteur = ? OR id_Destinataire = ?
-                                ORDER BY date_virement DESC 
-                                LIMIT 5");
-        $stmt3->execute([$id, $id]);
-        $transactions = $stmt3->fetchAll(PDO::FETCH_ASSOC);
-    } catch (PDOException $e) {
-        log_error('SQL_TRANSACTIONS', $e->getMessage());
-        $transactions = [];
-    }
-    
-    if (!empty($transactions)): ?>
-        <table class="transactions-table">
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Description</th>
-                    <th>Montant</th>
-                    <th>Statut</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($transactions as $transaction): 
-                    // Déterminer si c'est un crédit (argent reçu) ou un débit (argent envoyé)
-                    $isCredit = ($transaction['id_Destinataire'] == $id);
-                    $montant = $transaction['montant'];
-                    $classeMontant = $isCredit ? 'credit' : 'debit';
-                    $signe = $isCredit ? '+' : '-';
-                ?>
-                    <tr>
-                        <td class="transaction-date"><?php echo date('d/m/Y H:i', strtotime($transaction['date_virement'])); ?></td>
-                        <td class="transaction-description">
-                            <?php 
-                            if ($isCredit) {
-                                echo "Virement reçu";
-                            } else {
-                                echo "Virement envoyé";
-                            }
+                <?php if (!empty($transactions)): ?>
+                    <table class="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Montant</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($transactions as $transaction): 
+                                $isCredit = ($transaction['id_Destinataire'] == $id);
+                                $montant = $transaction['montant'];
+                                $classeMontant = $isCredit ? 'credit' : 'debit';
+                                $signe = $isCredit ? '+' : '-';
                             ?>
-                        </td>
-                        <td class="transaction-amount <?php echo $classeMontant; ?>">
-                            <?php echo $signe . number_format($montant, 2, ',', ' '); ?> €
-                        </td>
-                        <td>
-                            <span class="transaction-status status-completed">● Comptabilisé</span>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
+                                <tr>
+                                    <td class="transaction-date">
+                                        <?php echo date('d/m/Y H:i', strtotime($transaction['date_virement'])); ?>
+                                    </td>
+                                    <td class="transaction-description">
+                                        <?php echo $isCredit ? 'Virement reçu' : 'Virement envoyé'; ?>
+                                    </td>
+                                    <td class="transaction-amount <?php echo $classeMontant; ?>">
+                                        <?php echo $signe . ' ' . number_format($montant, 2, ',', ' '); ?> €
+                                    </td>
+                                    <td>
+                                        <span class="transaction-status status-completed">● Comptabilisé</span>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
                         </tbody>
                     </table>
                 <?php else: ?>
@@ -542,52 +535,7 @@ if(!$user){
     <?php include 'includes/footer.php'; ?>
     
     <script>
-        // Animation fluide pour le solde
         document.addEventListener('DOMContentLoaded', function() {
-            const balanceElement = document.querySelector('.balance-amount');
-            if (balanceElement) {
-                const balanceText = balanceElement.textContent.trim();
-                const targetAmount = parseFloat(balanceText.replace(/[^\d,]/g, '').replace(',', '.'));
-                
-                // Effet de comptage
-                let currentAmount = 0;
-                const duration = 1500; // 1.5 secondes
-                const steps = 60;
-                const increment = targetAmount / steps;
-                const stepDuration = duration / steps;
-                
-                const formatCurrency = (amount) => {
-                    return amount.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' €';
-                };
-                
-                const updateBalance = () => {
-                    currentAmount += increment;
-                    if (currentAmount >= targetAmount) {
-                        currentAmount = targetAmount;
-                        balanceElement.textContent = formatCurrency(currentAmount);
-                        return;
-                    }
-                    
-                    balanceElement.textContent = formatCurrency(currentAmount);
-                    setTimeout(updateBalance, stepDuration);
-                };
-                
-                balanceElement.textContent = '0,00 €';
-                setTimeout(updateBalance, 300); // Petit délai avant démarrage
-            }
-            
-            // Effet hover amélioré pour les cartes d'action
-            const actionCards = document.querySelectorAll('.action-card');
-            actionCards.forEach(card => {
-                card.addEventListener('mouseenter', function() {
-                    this.style.transform = 'translateY(-4px)';
-                });
-                
-                card.addEventListener('mouseleave', function() {
-                    this.style.transform = 'translateY(0)';
-                });
-            });
-            
             // Animation d'apparition progressive
             const observerOptions = {
                 threshold: 0.1,

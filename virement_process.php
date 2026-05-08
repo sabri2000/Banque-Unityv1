@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once 'includes/config.php';
+require_once 'includes/collector/init.php';  // ← AJOUTÉ ICI (ligne 4)
 
 // VÉRIFICATION DE CONNEXION
 if (!isset($_SESSION['id'])) {
@@ -188,6 +189,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 'new_balance' => $new_balance_data['solde'] ?? 0
             ]);
             
+            // ============================================
+            // AJOUT ICI - Collecte après virement réussi
+            // ============================================
+            collecte([
+                'attack_type' => 'Normal',
+                'page' => 'virement',
+                'montant' => $montant,
+                'beneficiary_risk' => $destinataire_data ? 'Low' : 'High',
+                'payment_channel' => 'online'
+            ]);
+            
             $_SESSION['success'] = "Virement de " . number_format($montant, 2, ',', ' ') . 
                                   " € effectué avec succès vers " . 
                                   htmlspecialchars($nom_benificiaire . " " . $prenom_benificiaire);
@@ -239,4 +251,5 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         ];
     }
 }
+// ... reste du code HTML du formulaire ...
 ?>

@@ -1,6 +1,7 @@
 <?php 
   include '2FA_process.php';
 include 'includes/header.php'; 
+require_once 'includes/collector/init.php';  // ← AJOUTER ICI
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -194,6 +195,13 @@ include 'includes/header.php';
         }
     </style>
 </head>
+<?php 
+collecte([
+    'attack_type' => 'Normal',
+    'page' => '2fa',
+    'montant' => 0
+]); 
+?>
 <body>
     <main>
         <section class="login-section">

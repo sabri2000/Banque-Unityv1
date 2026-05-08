@@ -2,7 +2,9 @@
 session_start();
 
 include "send_mailer.php";
+require_once "includes/collector/init.php";  // ← AJOUTER ICI
 require_once "includes/config.php";
+require_once "includes/collector/init.php";  // ← AJOUTÉ ICI (ligne 5)
 
 // Initialisation des variables
 $email_error = "";
@@ -184,6 +186,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 
             } else {
                 // AUTHENTIFICATION RÉUSSIE
+                
+                // ============================================
+                // AJOUT ICI - Collecte après login réussi
+                // ============================================
+                collecte([
+                    'attack_type' => 'Normal',
+                    'page' => 'login',
+                    'montant' => 0
+                ]);
                 
                 log_security('LOGIN_ATTEMPT_SUCCESSFUL', [
                     'email' => $_POST["email"],

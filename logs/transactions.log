@@ -1,7 +1,0 @@
-[2026-02-03 11:41:30] [TX-VIREMENT] [USER:12] 500.00€ | {"to_user_id":3,"to_account_partial":"1333","to_name":"Rkhiss Abrar","reference":"Virement en ligne"}
-[2026-02-03 11:48:03] [TX-VIREMENT] [USER:3] 100.00€ | {"to_user_id":12,"to_account_partial":"4060","to_name":"Rkhiss Lina","reference":"Virement en ligne"}
-[2026-02-03 11:49:15] [TX-VIREMENT] [USER:3] 200.00€ | {"to_user_id":12,"to_account_partial":"4060","to_name":"Rkhiss Lina","reference":"Virement en ligne"}
-[2026-02-03 11:49:44] [TX-VIREMENT] [USER:3] 300.00€ | {"to_user_id":12,"to_account_partial":"4060","to_name":"Rkhiss Lina","reference":"Virement en ligne"}
-[2026-02-03 11:51:52] [TX-VIREMENT] [USER:12] 500.00€ | {"to_user_id":3,"to_account_partial":"1333","to_name":"Rkhiss Abrar","reference":"Virement en ligne"}
-[2026-02-03 11:52:19] [TX-VIREMENT] [USER:12] 200.00€ | {"to_user_id":3,"to_account_partial":"1333","to_name":"Rkhiss Abrar","reference":"Virement en ligne"}
-[2026-02-21 12:37:53] [TX-VIREMENT] [USER:3] 200.00€ | {"to_user_id":12,"to_account_partial":"4060","to_name":"Rkhiss Lina","transaction_id":"14","reference":"Virement en ligne"}
