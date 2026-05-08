@@ -1,0 +1,501 @@
+attack_type;timestamp;source_ip;target_url;requests_per_second;bandwidth_kbps;response_time_ms;error_rate_5min;country_count;affected_endpoint;parameter_name;http_method;sql_error_count;response_size_variation;suspicious_pattern_score;geo_velocity_alerts;failed_login_per_min;account_lockouts;critical_files_changed;content_hash_change;file_modification;suspicious_file_uploads;beneficiary_risk;payment_channel;transaction_amount;transaction_velocity;device_fingerprint_change;severity;label_for_ml;source_type
+SQL Injection;2026-05-08 10:01:45;45.155.205.233;/api/sensitive;12147.4;86962.13;707;0.4116;6;/api/attack;id=1' OR '1'='1;POST;14;0.3415;92;2;0;0;2;0;2;1;Medium;web;18281.96;36;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 11:23:55;185.165.29.102;/api/sensitive;5085.65;12464.25;868;0.334;7;/api/attack;id=1' OR '1'='1;PUT;20;0.4454;86;2;0;0;3;0;1;0;High;api;7818.9;37;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 09:32:46;45.155.205.233;/search;18087.93;71607.61;2717;0.4404;6;/api/attack;../../../etc/passwd;PUT;0;0.2166;87;2;0;0;0;1;2;1;High;api;33285.59;18;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 12:25:35;80.82.77.139;/api/sensitive;9443.75;5837.78;3117;0.1595;5;/api/attack;id=1' OR '1'='1;DELETE;9;0.4056;85;3;0;0;0;0;0;0;Medium;web;35509.82;48;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 16:19:41;185.165.29.102;/api/sensitive;18774.84;45633.76;2913;0.365;9;/api/attack;id=1' OR '1'='1;POST;16;0.4407;89;5;0;0;2;0;0;0;High;api;48589.42;31;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 02:46:14;185.130.5.253;/api/sensitive;13404.06;11573.16;642;0.3029;7;/api/attack;id=1' OR '1'='1;GET;16;0.1397;94;1;0;0;1;1;0;1;Medium;api;43721.18;46;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 14:13:07;103.45.67.89;/search;5767.26;66693.71;1876;0.1878;2;/api/attack;../../../etc/passwd;PUT;0;0.3688;96;3;0;0;2;0;0;1;Medium;web;26195.2;14;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 21:35:07;185.130.5.253;/login;15424.0;19744.18;1608;0.3455;1;/api/attack;../../../etc/passwd;PUT;0;0.4938;81;3;49;1;3;1;1;1;Medium;web;9179.12;49;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 01:33:11;5.188.86.45;/search;14591.88;71669.66;3599;0.1468;6;/api/attack;../../../etc/passwd;DELETE;0;0.1994;93;3;0;0;0;1;1;0;Medium;web;42130.45;31;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 00:52:50;5.188.86.45;/login;17827.61;24369.3;4276;0.4821;9;/api/attack;../../../etc/passwd;POST;0;0.3934;84;3;33;1;2;1;1;1;Medium;web;14192.38;24;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 03:42:24;23.94.38.115;/api/sensitive;9692.83;88950.16;868;0.2425;6;/api/attack;id=1' OR '1'='1;GET;9;0.4941;94;4;0;0;2;1;0;0;High;api;45805.5;44;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 23:05:51;185.165.29.102;/api/sensitive;19177.38;57202.19;2884;0.2033;8;/api/attack;id=1' OR '1'='1;POST;7;0.4447;98;3;0;0;0;1;1;0;Medium;web;47604.83;17;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 13:11:47;45.33.22.11;/search;17508.1;6335.14;4667;0.4037;6;/api/attack;../../../etc/passwd;DELETE;0;0.184;85;3;0;0;2;1;1;1;Medium;web;27573.56;34;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 18:02:38;94.102.61.78;/api/sensitive;18608.39;95706.07;2956;0.0797;9;/api/attack;id=1' OR '1'='1;POST;14;0.3419;87;3;0;0;0;1;1;0;Medium;api;30317.42;19;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 06:29:10;103.45.67.89;/login;13233.54;65004.87;4457;0.4915;10;/api/attack;../../../etc/passwd;DELETE;0;0.4332;86;4;39;1;0;1;0;1;High;api;22200.62;15;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 19:55:42;45.155.205.233;/login;19394.89;34244.14;795;0.1134;8;/api/attack;../../../etc/passwd;POST;0;0.3534;90;2;10;1;2;0;2;1;High;api;31236.48;17;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 00:21:19;103.45.67.89;/search;6544.39;87859.32;1221;0.4352;10;/api/attack;../../../etc/passwd;DELETE;0;0.1012;91;3;0;0;3;0;2;1;High;api;12142.01;24;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 09:39:46;185.130.5.253;/search;19803.76;67823.66;3748;0.2519;1;/api/attack;../../../etc/passwd;POST;0;0.4466;95;4;0;0;0;0;0;1;High;api;8239.27;41;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 16:22:53;185.165.29.102;/search;16333.0;55156.7;3421;0.0606;5;/api/attack;../../../etc/passwd;DELETE;0;0.3427;96;5;0;0;2;0;1;1;Medium;web;26576.08;37;1;HIGH;attack;simulated_attack
+DDoS;2026-05-07 17:52:47;45.142.212.10;/search;16698.49;68867.77;4655;0.3658;8;/api/attack;../../../etc/passwd;DELETE;0;0.145;94;3;0;0;3;0;2;1;High;api;16275.4;42;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 23:45:47;103.45.67.89;/search;9509.28;32844.4;2653;0.0998;9;/api/attack;../../../etc/passwd;POST;0;0.3848;91;1;0;0;1;0;2;0;Medium;api;34914.13;16;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 23:10:46;94.102.61.78;/api/sensitive;18662.58;4077.99;3045;0.2313;5;/api/attack;id=1' OR '1'='1;POST;3;0.1465;91;3;0;0;1;0;2;0;High;web;14093.68;47;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 03:26:19;185.130.5.253;/search;16554.92;61940.33;1740;0.2521;8;/api/attack;../../../etc/passwd;DELETE;0;0.2548;99;2;0;0;0;1;2;1;High;web;33554.34;37;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 11:30:54;45.33.22.11;/search;15496.2;66801.45;3750;0.2197;4;/api/attack;../../../etc/passwd;GET;0;0.3998;99;1;0;0;0;1;1;0;High;api;12721.31;49;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 00:44:56;185.165.29.102;/search;3957.68;44595.88;3665;0.4579;3;/api/attack;../../../etc/passwd;POST;0;0.3466;98;4;0;0;0;0;0;0;Medium;web;6240.3;16;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 17:44:35;45.142.212.10;/api/sensitive;15936.03;75960.8;1574;0.3294;6;/api/attack;id=1' OR '1'='1;GET;14;0.2323;100;2;0;0;0;1;0;0;High;api;43423.98;18;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 08:39:23;45.33.22.11;/login;8583.24;9037.02;1234;0.1306;10;/api/attack;../../../etc/passwd;PUT;0;0.4981;94;2;24;1;3;1;1;0;Medium;api;20052.08;40;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 10:21:54;80.82.77.139;/search;12345.4;9780.64;3343;0.1264;2;/api/attack;../../../etc/passwd;PUT;0;0.3455;88;5;0;0;1;1;1;0;High;web;11504.41;39;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 16:25:56;5.188.86.45;/api/sensitive;14245.32;71122.96;2289;0.243;8;/api/attack;id=1' OR '1'='1;DELETE;17;0.139;94;1;0;0;1;0;0;1;High;api;46404.79;40;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 14:14:58;45.155.205.233;/search;19765.51;52155.18;1277;0.1718;10;/api/attack;q=<script>;POST;0;0.4448;73;4;0;0;1;0;1;1;Medium;web;47929.96;17;1;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-08 10:15:02;23.94.38.115;/api/sensitive;8105.78;27268.66;783;0.4866;4;/api/attack;id=1' OR '1'='1;POST;9;0.1594;89;4;0;0;3;1;0;1;Medium;api;31021.53;13;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 05:10:31;185.130.5.253;/search;3915.49;68763.42;4495;0.3067;10;/api/attack;../../../etc/passwd;POST;0;0.232;89;1;0;0;1;1;2;1;High;web;25051.11;22;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 13:31:48;5.188.86.45;/login;12093.72;66625.85;4498;0.0673;9;/api/attack;../../../etc/passwd;POST;0;0.3916;90;4;44;1;2;1;2;0;High;web;38322.7;44;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 04:37:31;5.188.86.45;/login;10458.44;11805.66;4254;0.2187;7;/api/attack;../../../etc/passwd;POST;0;0.3551;87;3;21;1;3;1;2;0;High;api;30553.06;23;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 05:15:36;45.155.205.233;/search;13563.11;90127.52;2340;0.4858;9;/api/attack;q=<script>;GET;0;0.3803;83;1;0;0;3;1;1;1;Medium;api;32168.72;48;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-07 20:15:29;45.33.22.11;/search;14017.33;69968.6;642;0.1117;9;/api/attack;../../../etc/passwd;POST;0;0.3467;87;4;0;0;0;1;2;1;High;api;40983.82;37;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 02:18:58;45.142.212.10;/search;1995.35;58492.4;2088;0.1268;3;/api/attack;../../../etc/passwd;DELETE;0;0.3937;86;5;0;0;1;0;1;0;Medium;api;31262.11;49;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 17:52:16;45.142.212.10;/login;3436.07;34183.44;1460;0.4317;5;/api/attack;../../../etc/passwd;POST;0;0.4871;95;2;30;1;3;1;1;0;Medium;api;14176.55;41;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 20:24:14;5.188.86.45;/search;624.54;58825.97;1151;0.4189;2;/api/attack;q=<script>;POST;0;0.3693;85;1;0;0;1;1;1;0;Medium;web;7932.4;37;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 09:07:21;94.102.61.78;/search;12424.05;79889.87;2221;0.4571;7;/api/attack;q=<script>;POST;0;0.4769;86;4;0;0;1;1;1;1;Medium;web;47981.19;37;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 01:13:43;5.188.86.45;/search;3248.45;78828.36;2900;0.2561;1;/api/attack;q=<script>;GET;0;0.1408;82;4;0;0;1;0;0;1;High;web;45867.05;18;1;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-07 15:25:05;45.155.205.233;/api/sensitive;6242.65;12064.14;4138;0.1258;8;/api/attack;id=1' OR '1'='1;PUT;14;0.1441;85;4;0;0;3;1;0;0;High;web;5483.12;25;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 05:33:14;103.45.67.89;/search;13192.82;76534.96;3541;0.483;9;/api/attack;q=<script>;PUT;0;0.4546;75;1;0;0;1;1;0;1;Medium;web;32212.13;10;1;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 09:04:51;23.94.38.115;/search;5490.54;99277.2;621;0.3483;2;/api/attack;../../../etc/passwd;PUT;0;0.3109;95;2;0;0;3;1;2;0;High;web;42421.88;48;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 08:39:36;80.82.77.139;/api/sensitive;6794.47;3254.82;3740;0.2184;4;/api/attack;id=1' OR '1'='1;DELETE;13;0.1051;90;5;0;0;1;1;2;1;Medium;api;30613.96;34;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 11:57:40;45.33.22.11;/search;11783.0;62944.37;1975;0.4512;1;/api/attack;../../../etc/passwd;GET;0;0.1494;89;5;0;0;3;0;2;0;Medium;web;26903.76;41;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 04:35:43;5.188.86.45;/search;6455.16;15456.13;3748;0.1669;1;/api/attack;q=<script>;DELETE;0;0.4479;79;2;0;0;0;0;1;0;Medium;web;19366.97;17;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-07 21:36:45;103.45.67.89;/search;8396.6;23792.88;4787;0.3722;7;/api/attack;q=<script>;DELETE;0;0.1907;70;2;0;0;2;1;0;0;High;web;23014.03;18;0;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 10:12:38;45.33.22.11;/login;18840.54;82427.74;3804;0.4384;5;/api/attack;../../../etc/passwd;GET;0;0.4378;95;1;36;1;3;1;0;1;High;web;29664.52;13;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 14:16:27;45.142.212.10;/search;12671.08;33114.54;2663;0.1833;7;/api/attack;q=<script>;DELETE;0;0.1207;79;5;0;0;0;1;2;1;Medium;web;43891.12;25;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 01:38:09;45.142.212.10;/search;19918.69;74979.79;689;0.0786;3;/api/attack;q=<script>;POST;0;0.3086;81;2;0;0;3;1;0;1;Medium;web;9290.22;16;0;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-07 21:48:36;80.82.77.139;/login;6990.36;25462.62;4104;0.3883;1;/api/attack;../../../etc/passwd;POST;0;0.197;83;5;33;1;1;0;1;1;High;api;9783.68;23;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 12:23:42;103.45.67.89;/search;11095.64;37682.33;862;0.1083;1;/api/attack;../../../etc/passwd;GET;0;0.1919;93;2;0;0;3;1;1;0;Medium;api;19514.01;30;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 12:25:52;23.94.38.115;/search;6086.22;58878.7;650;0.3229;9;/api/attack;q=<script>;PUT;0;0.1554;77;1;0;0;3;0;1;1;Medium;web;9351.77;10;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 11:17:20;45.142.212.10;/search;8990.81;53166.76;2043;0.4544;3;/api/attack;../../../etc/passwd;GET;0;0.4206;98;1;0;0;1;1;0;0;Medium;web;34603.59;31;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 06:51:35;5.188.86.45;/search;19295.24;96982.82;1871;0.0973;5;/api/attack;../../../etc/passwd;GET;0;0.2852;92;5;0;0;1;1;0;0;High;api;44260.07;37;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 23:51:39;185.165.29.102;/api/sensitive;1188.38;48105.24;3053;0.1752;3;/api/attack;id=1' OR '1'='1;DELETE;11;0.4419;94;3;0;0;1;1;0;1;High;api;19507.52;11;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 00:51:52;185.130.5.253;/search;1024.8;89107.21;4489;0.3122;5;/api/attack;../../../etc/passwd;GET;0;0.3377;86;3;0;0;3;1;0;0;High;web;28404.69;35;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 01:37:24;45.142.212.10;/login;4758.53;62115.69;4010;0.1072;5;/api/attack;../../../etc/passwd;GET;0;0.3581;86;2;33;1;0;0;0;0;High;web;33665.81;15;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 20:50:31;45.142.212.10;/search;10002.58;10882.32;3533;0.0809;10;/api/attack;../../../etc/passwd;PUT;0;0.486;96;2;0;0;0;0;1;0;Medium;web;36370.58;28;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 16:11:02;45.142.212.10;/login;7951.74;68222.53;4556;0.4877;1;/api/attack;../../../etc/passwd;PUT;0;0.2296;95;2;36;1;3;1;0;0;Medium;api;34689.48;30;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 09:49:21;94.102.61.78;/search;3086.31;30924.76;705;0.2799;6;/api/attack;q=<script>;GET;0;0.1049;75;3;0;0;3;0;1;1;Medium;api;32922.99;21;1;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-07 18:42:02;5.188.86.45;/api/sensitive;7453.84;63838.57;1977;0.076;2;/api/attack;id=1' OR '1'='1;POST;17;0.4325;93;2;0;0;1;0;0;1;Medium;web;35764.1;46;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 21:54:26;80.82.77.139;/search;1790.67;36610.6;1836;0.3693;4;/api/attack;../../../etc/passwd;GET;0;0.1279;92;5;0;0;3;0;0;1;Medium;api;32001.54;42;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 01:32:31;45.155.205.233;/login;5732.74;88451.57;2339;0.0601;9;/api/attack;../../../etc/passwd;POST;0;0.2305;80;4;19;1;3;0;2;0;High;web;42966.31;22;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 22:35:30;185.165.29.102;/search;19376.55;5252.15;4413;0.2398;8;/api/attack;../../../etc/passwd;POST;0;0.3978;87;3;0;0;0;1;0;1;High;api;27281.26;39;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 20:13:26;45.155.205.233;/search;5616.96;30611.71;1545;0.4003;6;/api/attack;../../../etc/passwd;PUT;0;0.3704;85;3;0;0;2;1;0;0;High;web;44953.5;36;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 02:37:26;5.188.86.45;/search;15296.79;44995.58;1659;0.1613;10;/api/attack;q=<script>;PUT;0;0.4023;82;1;0;0;0;1;2;0;High;api;32031.3;14;1;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 02:07:17;94.102.61.78;/login;5560.32;96980.09;1597;0.4018;9;/api/attack;../../../etc/passwd;GET;0;0.4285;86;1;26;1;3;0;2;1;High;web;27933.41;33;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 03:57:47;185.165.29.102;/search;19964.09;12191.02;1038;0.32;6;/api/attack;q=<script>;GET;0;0.2772;84;1;0;0;1;0;2;0;Medium;web;13476.91;34;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-07 15:51:55;103.45.67.89;/search;6128.92;74326.22;2642;0.2891;5;/api/attack;q=<script>;GET;0;0.4628;88;4;0;0;0;1;1;0;Medium;api;6034.83;18;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-07 15:20:00;23.94.38.115;/search;1175.74;59798.67;2662;0.3092;7;/api/attack;q=<script>;POST;0;0.2323;74;5;0;0;3;0;0;0;High;web;9632.4;21;0;MEDIUM;attack;simulated_attack
+DDoS;2026-05-07 19:14:32;5.188.86.45;/search;17373.56;85257.12;2018;0.1531;10;/api/attack;../../../etc/passwd;GET;0;0.31;86;4;0;0;2;0;0;1;High;web;21849.07;20;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 08:42:43;45.155.205.233;/search;1161.14;82101.37;1235;0.0917;2;/api/attack;../../../etc/passwd;DELETE;0;0.1457;99;4;0;0;1;0;0;1;Medium;api;41631.23;11;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 02:37:35;185.130.5.253;/login;16291.87;76918.65;4521;0.2697;5;/api/attack;../../../etc/passwd;PUT;0;0.4307;88;5;13;1;1;0;0;0;High;api;41651.28;38;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 02:35:27;103.45.67.89;/search;18006.21;38267.94;2063;0.4589;9;/api/attack;q=<script>;PUT;0;0.3211;83;2;0;0;1;1;1;1;Medium;web;15218.24;33;1;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-07 17:54:34;185.165.29.102;/api/sensitive;4150.33;81618.72;3930;0.2885;3;/api/attack;id=1' OR '1'='1;DELETE;2;0.1013;92;4;0;0;0;1;0;1;Medium;web;40767.19;36;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 01:15:44;103.45.67.89;/api/sensitive;7397.01;45048.91;942;0.4739;2;/api/attack;id=1' OR '1'='1;GET;20;0.1594;85;3;0;0;3;1;1;0;Medium;web;35207.4;19;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 01:32:34;94.102.61.78;/login;6594.34;67319.23;3892;0.175;3;/api/attack;../../../etc/passwd;DELETE;0;0.3005;88;5;50;1;2;0;2;1;Medium;api;29622.34;28;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 16:34:24;23.94.38.115;/search;11636.03;61833.54;3025;0.4101;8;/api/attack;q=<script>;GET;0;0.4997;82;5;0;0;1;0;1;0;High;web;28060.46;19;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 10:05:22;45.142.212.10;/search;11379.96;29290.95;1236;0.2578;2;/api/attack;../../../etc/passwd;GET;0;0.42;100;5;0;0;0;1;1;1;High;api;42958.5;46;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 12:25:04;45.33.22.11;/api/sensitive;11745.93;35364.24;3961;0.1792;7;/api/attack;id=1' OR '1'='1;GET;14;0.2639;94;1;0;0;0;1;2;1;High;api;41012.08;37;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 13:16:30;5.188.86.45;/search;13599.1;71774.24;3307;0.3734;8;/api/attack;q=<script>;POST;0;0.4737;78;1;0;0;2;1;1;0;Medium;web;15702.37;28;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 00:17:34;23.94.38.115;/search;2041.64;27260.53;2180;0.4733;5;/api/attack;../../../etc/passwd;POST;0;0.4711;89;1;0;0;3;0;2;1;Medium;web;48126.27;32;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 22:49:32;45.142.212.10;/api/sensitive;5873.35;62790.9;2230;0.0559;1;/api/attack;id=1' OR '1'='1;GET;12;0.289;92;3;0;0;0;0;2;1;Medium;api;35816.75;31;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 09:08:23;80.82.77.139;/search;10805.0;72556.51;3049;0.3517;10;/api/attack;q=<script>;PUT;0;0.4099;79;2;0;0;1;0;2;1;High;web;33271.06;36;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 04:18:06;45.33.22.11;/search;1986.91;8747.48;4617;0.2562;5;/api/attack;../../../etc/passwd;POST;0;0.1152;87;3;0;0;0;1;2;0;Medium;api;15371.99;30;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 21:28:50;23.94.38.115;/login;3714.76;45027.66;4897;0.1862;1;/api/attack;../../../etc/passwd;POST;0;0.1702;83;2;19;1;1;0;1;0;Medium;web;38500.9;27;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 10:50:54;94.102.61.78;/search;3204.45;96651.53;540;0.3272;7;/api/attack;q=<script>;DELETE;0;0.4526;80;1;0;0;1;1;0;1;Medium;api;48666.13;19;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 09:20:28;185.165.29.102;/search;5243.53;80046.87;4989;0.1651;6;/api/attack;q=<script>;GET;0;0.1102;80;4;0;0;1;1;2;0;High;api;31295.93;41;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 06:10:40;5.188.86.45;/search;17496.98;19748.44;3643;0.0687;10;/api/attack;q=<script>;DELETE;0;0.2119;86;2;0;0;1;1;2;0;Medium;api;46047.68;20;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-07 18:01:50;185.165.29.102;/search;10251.8;67666.2;826;0.1061;9;/api/attack;q=<script>;GET;0;0.3938;84;1;0;0;3;0;0;1;Medium;api;6461.92;29;0;MEDIUM;attack;simulated_attack
+DDoS;2026-05-07 23:09:54;185.165.29.102;/search;3135.24;2549.66;2268;0.0919;8;/api/attack;../../../etc/passwd;DELETE;0;0.3764;90;3;0;0;3;1;0;1;High;web;22506.5;39;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 02:02:50;185.130.5.253;/login;9170.29;60505.35;4409;0.284;5;/api/attack;../../../etc/passwd;PUT;0;0.3422;83;1;47;1;1;0;0;1;High;web;48422.82;42;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 06:43:54;185.165.29.102;/search;10641.38;93587.92;3271;0.1643;7;/api/attack;q=<script>;DELETE;0;0.1187;74;2;0;0;2;0;1;0;Medium;web;25011.85;20;1;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-07 23:12:13;185.130.5.253;/login;9197.57;52797.14;2211;0.3143;8;/api/attack;../../../etc/passwd;POST;0;0.2674;93;3;39;1;3;0;0;0;High;web;9539.98;21;1;HIGH;attack;simulated_attack
+DDoS;2026-05-07 18:08:23;45.155.205.233;/search;7822.65;20416.74;3474;0.1986;3;/api/attack;../../../etc/passwd;PUT;0;0.4224;97;1;0;0;3;0;1;1;High;web;40178.62;26;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 23:15:01;45.33.22.11;/search;1535.35;6564.5;4663;0.2101;5;/api/attack;../../../etc/passwd;POST;0;0.2993;86;3;0;0;3;1;1;0;High;api;20385.09;30;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 10:13:34;185.165.29.102;/api/sensitive;7804.15;12472.97;1728;0.1658;5;/api/attack;id=1' OR '1'='1;POST;18;0.1751;85;1;0;0;0;1;2;0;High;api;12596.06;13;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 10:10:50;45.142.212.10;/login;16968.22;60872.99;1538;0.2545;9;/api/attack;../../../etc/passwd;DELETE;0;0.3006;87;1;30;1;0;1;1;0;Medium;web;35200.01;29;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 17:10:46;45.142.212.10;/login;14333.81;82369.79;3986;0.2643;1;/api/attack;../../../etc/passwd;POST;0;0.1448;85;4;41;1;3;0;1;0;Medium;web;30501.15;30;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 15:07:46;45.155.205.233;/search;14486.91;68699.94;1658;0.3256;7;/api/attack;q=<script>;POST;0;0.2487;79;1;0;0;2;0;0;0;High;api;6901.57;35;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 02:16:41;23.94.38.115;/search;11242.28;72433.35;4554;0.1838;2;/api/attack;q=<script>;PUT;0;0.2396;79;1;0;0;2;0;2;0;Medium;api;44508.45;35;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 11:48:43;5.188.86.45;/search;3535.15;38286.22;784;0.31;10;/api/attack;q=<script>;DELETE;0;0.1939;78;2;0;0;0;1;2;0;High;api;32248.81;46;1;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-08 07:04:56;80.82.77.139;/api/sensitive;1335.94;15369.76;1656;0.1583;9;/api/attack;id=1' OR '1'='1;DELETE;15;0.2845;86;5;0;0;3;0;1;0;Medium;api;48910.25;29;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 02:23:16;185.165.29.102;/search;5964.88;95767.57;4694;0.324;8;/api/attack;../../../etc/passwd;DELETE;0;0.4379;88;1;0;0;0;0;0;1;High;web;41136.75;25;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 02:41:44;45.33.22.11;/search;4353.54;5061.87;3650;0.4552;3;/api/attack;../../../etc/passwd;GET;0;0.1307;95;3;0;0;0;0;1;0;Medium;web;38220.36;18;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 16:50:42;5.188.86.45;/search;2860.54;57629.91;4553;0.4616;4;/api/attack;q=<script>;POST;0;0.4257;82;1;0;0;3;1;0;0;Medium;web;35154.73;20;1;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-07 17:47:31;45.33.22.11;/search;1676.36;7955.09;1882;0.2212;7;/api/attack;../../../etc/passwd;DELETE;0;0.1736;90;3;0;0;2;0;1;0;High;api;10085.03;22;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 05:25:31;45.142.212.10;/api/sensitive;8448.23;90585.72;3164;0.2124;8;/api/attack;id=1' OR '1'='1;GET;13;0.3588;89;1;0;0;2;1;2;1;High;web;26632.93;11;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 08:01:31;80.82.77.139;/search;6680.12;80915.88;3579;0.4197;6;/api/attack;../../../etc/passwd;GET;0;0.4568;92;5;0;0;2;1;0;0;High;api;37920.44;26;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 04:30:59;23.94.38.115;/search;16570.59;23581.27;4405;0.1558;8;/api/attack;../../../etc/passwd;POST;0;0.1282;89;2;0;0;0;1;1;0;Medium;web;38836.81;46;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 22:31:20;45.33.22.11;/search;17770.11;64613.47;2841;0.4466;4;/api/attack;../../../etc/passwd;POST;0;0.3544;87;4;0;0;2;0;1;1;High;api;32559.73;48;1;HIGH;attack;simulated_attack
+DDoS;2026-05-07 19:08:15;45.33.22.11;/search;5882.92;66701.23;539;0.411;10;/api/attack;../../../etc/passwd;POST;0;0.3358;85;1;0;0;0;1;1;0;High;api;45119.43;22;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 13:40:50;185.130.5.253;/search;1987.98;44942.35;2515;0.1451;4;/api/attack;../../../etc/passwd;PUT;0;0.4569;99;3;0;0;2;0;0;1;Medium;web;14474.34;12;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 05:25:20;45.33.22.11;/search;9016.95;22537.21;1390;0.2793;9;/api/attack;../../../etc/passwd;DELETE;0;0.2756;97;5;0;0;1;1;1;1;Medium;web;39842.46;28;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 04:27:07;185.130.5.253;/search;4592.08;47486.15;2138;0.2532;4;/api/attack;../../../etc/passwd;POST;0;0.128;86;4;0;0;2;0;2;0;High;web;23977.73;39;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 22:43:09;45.33.22.11;/search;9043.27;91780.57;2849;0.1405;4;/api/attack;../../../etc/passwd;DELETE;0;0.185;86;4;0;0;3;1;0;0;Medium;web;20526.14;47;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 14:07:29;5.188.86.45;/search;16638.34;36842.56;5000;0.0652;9;/api/attack;../../../etc/passwd;PUT;0;0.2061;89;5;0;0;1;0;2;0;High;api;23919.4;49;1;HIGH;attack;simulated_attack
+DDoS;2026-05-07 19:43:35;45.33.22.11;/search;14512.26;95117.46;946;0.2508;10;/api/attack;../../../etc/passwd;PUT;0;0.1977;97;3;0;0;0;1;0;1;Medium;api;21857.83;14;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 15:58:48;45.33.22.11;/search;2134.38;11550.99;745;0.1102;9;/api/attack;q=<script>;DELETE;0;0.3487;76;3;0;0;2;0;2;1;High;api;35565.02;39;0;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 06:26:33;23.94.38.115;/login;6938.2;87176.2;1647;0.292;9;/api/attack;../../../etc/passwd;PUT;0;0.289;80;2;17;1;2;0;1;0;Medium;api;29787.01;17;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 01:08:07;45.142.212.10;/search;16396.34;61987.99;4832;0.3737;8;/api/attack;q=<script>;GET;0;0.3057;87;5;0;0;3;1;0;0;High;api;29271.83;18;1;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-07 21:49:12;103.45.67.89;/login;8349.21;95061.71;4777;0.2793;6;/api/attack;../../../etc/passwd;POST;0;0.4798;92;1;11;1;2;1;1;0;High;api;26573.23;18;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 11:01:23;45.155.205.233;/login;10043.7;60029.72;939;0.4571;4;/api/attack;../../../etc/passwd;GET;0;0.2668;81;5;37;1;2;0;1;0;Medium;api;13931.67;47;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 01:12:39;5.188.86.45;/login;3368.31;39887.1;848;0.1052;6;/api/attack;../../../etc/passwd;DELETE;0;0.217;89;2;36;1;3;1;0;1;Medium;web;34800.02;11;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 13:52:34;45.155.205.233;/search;3161.74;13673.84;1882;0.4978;7;/api/attack;../../../etc/passwd;POST;0;0.4021;89;2;0;0;3;0;0;0;Medium;web;35838.49;16;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 20:06:41;23.94.38.115;/login;6266.23;10338.63;3372;0.1002;4;/api/attack;../../../etc/passwd;POST;0;0.1691;90;3;20;1;1;0;2;0;High;web;15697.92;13;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 15:43:49;103.45.67.89;/search;9671.45;31973.73;3660;0.2429;10;/api/attack;../../../etc/passwd;DELETE;0;0.4512;95;5;0;0;1;1;1;0;Medium;api;43570.23;40;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 08:34:30;185.165.29.102;/search;17035.57;2737.11;1043;0.1526;3;/api/attack;../../../etc/passwd;GET;0;0.4072;86;1;0;0;2;1;1;1;High;api;12151.12;46;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 07:33:44;103.45.67.89;/login;5304.85;73978.94;1916;0.4047;8;/api/attack;../../../etc/passwd;PUT;0;0.3957;84;2;30;1;3;0;0;0;High;api;25016.62;49;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 04:17:28;45.33.22.11;/login;18126.51;27618.96;4481;0.2485;3;/api/attack;../../../etc/passwd;GET;0;0.3169;93;4;11;1;2;0;1;0;Medium;web;24002.06;49;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 02:40:11;80.82.77.139;/api/sensitive;15683.06;82544.8;4505;0.1926;6;/api/attack;id=1' OR '1'='1;PUT;6;0.1631;99;5;0;0;0;1;1;1;Medium;web;21251.88;19;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 05:50:39;94.102.61.78;/search;7513.15;68297.16;4839;0.2822;4;/api/attack;../../../etc/passwd;DELETE;0;0.1794;99;1;0;0;1;1;1;0;Medium;web;33103.93;13;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 12:00:01;5.188.86.45;/login;19928.57;5897.61;3297;0.2651;2;/api/attack;../../../etc/passwd;GET;0;0.341;86;1;43;1;3;1;2;0;High;api;45297.43;17;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 21:54:45;45.33.22.11;/login;18428.58;26903.25;1352;0.0655;6;/api/attack;../../../etc/passwd;DELETE;0;0.4715;90;4;31;1;1;0;2;0;Medium;api;10996.31;47;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 15:10:08;185.130.5.253;/api/sensitive;7724.54;66406.87;598;0.0889;5;/api/attack;id=1' OR '1'='1;POST;8;0.2304;93;5;0;0;2;0;1;1;Medium;api;33826.54;26;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 14:36:13;23.94.38.115;/login;1409.51;30782.36;3511;0.0623;7;/api/attack;../../../etc/passwd;POST;0;0.4727;89;4;25;1;1;0;1;0;High;api;6411.83;41;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 23:22:55;5.188.86.45;/login;18747.94;56811.46;3992;0.286;9;/api/attack;../../../etc/passwd;DELETE;0;0.2818;90;1;25;1;3;1;2;0;High;api;15819.34;32;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 20:11:18;45.142.212.10;/login;8026.0;85670.79;1068;0.0781;3;/api/attack;../../../etc/passwd;PUT;0;0.3055;90;4;41;1;1;0;1;0;Medium;api;26423.34;24;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 03:23:33;23.94.38.115;/login;1988.5;74548.99;3812;0.0928;6;/api/attack;../../../etc/passwd;DELETE;0;0.2101;84;1;35;1;1;0;1;1;Medium;web;29547.06;39;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 22:46:09;45.33.22.11;/search;5981.08;10025.47;3179;0.2124;6;/api/attack;q=<script>;POST;0;0.1405;78;4;0;0;1;1;1;1;Medium;web;33643.43;27;1;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-08 04:52:57;80.82.77.139;/api/sensitive;12344.01;28536.83;3566;0.4174;5;/api/attack;id=1' OR '1'='1;GET;2;0.4448;85;5;0;0;0;0;2;0;Medium;web;44182.7;11;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 16:57:07;23.94.38.115;/search;12791.25;31626.4;3632;0.282;6;/api/attack;q=<script>;DELETE;0;0.3611;76;3;0;0;2;1;0;0;High;web;8922.11;25;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 04:37:22;23.94.38.115;/search;8036.98;3834.62;2577;0.1593;5;/api/attack;../../../etc/passwd;DELETE;0;0.3911;86;4;0;0;2;0;0;1;High;api;8740.31;37;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 16:50:30;185.130.5.253;/api/sensitive;17408.79;24096.83;2838;0.3164;3;/api/attack;id=1' OR '1'='1;DELETE;9;0.3645;87;3;0;0;1;0;2;1;Medium;api;18787.2;25;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 23:11:16;23.94.38.115;/login;3510.25;9404.13;1823;0.1903;6;/api/attack;../../../etc/passwd;POST;0;0.2683;81;3;30;1;0;1;0;0;Medium;web;47428.93;17;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 01:23:42;45.142.212.10;/login;4388.79;29849.82;3910;0.4355;6;/api/attack;../../../etc/passwd;DELETE;0;0.3717;94;5;46;1;1;0;1;0;High;web;23853.66;10;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 11:46:33;5.188.86.45;/api/sensitive;14317.36;67803.07;3984;0.1727;6;/api/attack;id=1' OR '1'='1;PUT;17;0.4237;95;3;0;0;1;0;0;0;High;web;12364.02;11;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 11:02:18;185.130.5.253;/search;3877.35;9059.71;1837;0.1598;8;/api/attack;../../../etc/passwd;PUT;0;0.4053;95;4;0;0;0;0;2;1;High;web;27913.04;43;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 16:06:30;45.155.205.233;/login;9139.41;17918.25;2746;0.3082;8;/api/attack;../../../etc/passwd;DELETE;0;0.276;87;2;39;1;1;0;2;0;Medium;web;27357.28;22;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 08:56:23;45.142.212.10;/search;15763.68;35822.95;2383;0.0691;7;/api/attack;q=<script>;GET;0;0.1377;73;5;0;0;2;1;2;0;Medium;web;47827.63;10;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 03:10:33;94.102.61.78;/search;10380.49;64337.15;4107;0.4654;7;/api/attack;q=<script>;GET;0;0.4459;79;2;0;0;3;1;2;1;Medium;web;26449.25;38;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 05:24:10;45.155.205.233;/search;2619.71;25968.34;2575;0.3976;5;/api/attack;../../../etc/passwd;PUT;0;0.4093;92;5;0;0;3;1;2;1;High;web;32459.82;16;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 18:02:45;185.165.29.102;/api/sensitive;10371.31;21720.23;2525;0.4554;2;/api/attack;id=1' OR '1'='1;POST;15;0.1486;94;1;0;0;1;0;1;0;Medium;web;18561.29;38;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 03:25:23;185.130.5.253;/search;1531.15;22782.76;1491;0.3365;5;/api/attack;../../../etc/passwd;POST;0;0.3743;88;2;0;0;1;0;1;1;Medium;api;33918.29;38;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 02:22:29;185.165.29.102;/api/sensitive;8601.9;2093.61;792;0.2732;8;/api/attack;id=1' OR '1'='1;DELETE;14;0.3444;86;5;0;0;2;1;2;0;High;api;23607.55;35;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 01:57:46;45.142.212.10;/search;11681.81;42766.64;3023;0.4731;9;/api/attack;q=<script>;PUT;0;0.4359;85;4;0;0;1;1;1;1;Medium;api;25865.15;33;1;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-07 16:51:18;5.188.86.45;/api/sensitive;13287.7;33540.84;3200;0.4733;8;/api/attack;id=1' OR '1'='1;PUT;3;0.3419;99;4;0;0;3;1;0;1;Medium;web;6429.36;35;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 01:48:12;80.82.77.139;/search;10031.56;81034.86;2945;0.241;7;/api/attack;../../../etc/passwd;POST;0;0.4006;98;5;0;0;3;0;1;0;Medium;api;9458.33;28;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 17:18:58;94.102.61.78;/api/sensitive;14539.44;47195.07;2864;0.2577;5;/api/attack;id=1' OR '1'='1;PUT;14;0.433;87;5;0;0;1;0;0;1;High;api;5130.78;33;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 19:50:13;45.155.205.233;/search;6565.21;6068.69;1144;0.4989;2;/api/attack;../../../etc/passwd;GET;0;0.3066;100;5;0;0;2;1;0;1;High;web;41207.39;10;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 08:40:57;185.130.5.253;/search;14726.66;52708.76;2669;0.132;6;/api/attack;q=<script>;GET;0;0.4936;86;3;0;0;3;0;1;0;Medium;web;42925.84;34;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 09:10:55;94.102.61.78;/search;16185.43;77319.42;3444;0.2142;7;/api/attack;../../../etc/passwd;GET;0;0.2572;88;2;0;0;0;0;2;0;Medium;web;8352.67;31;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 05:13:41;23.94.38.115;/search;8424.83;14721.41;3224;0.3161;1;/api/attack;q=<script>;DELETE;0;0.3641;88;4;0;0;2;1;2;1;High;api;18789.06;33;0;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 11:05:24;23.94.38.115;/login;15456.57;83300.47;2468;0.4392;1;/api/attack;../../../etc/passwd;POST;0;0.349;94;5;46;1;3;1;1;0;Medium;web;36953.33;20;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 05:59:59;80.82.77.139;/api/sensitive;18999.94;52342.26;3617;0.1735;1;/api/attack;id=1' OR '1'='1;GET;16;0.4511;92;1;0;0;2;1;0;1;Medium;web;31485.32;32;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 05:44:08;45.142.212.10;/search;12929.66;42938.13;2428;0.323;6;/api/attack;../../../etc/passwd;POST;0;0.1038;96;5;0;0;1;0;0;0;Medium;web;38004.93;47;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 19:53:18;94.102.61.78;/login;8409.61;30310.54;1540;0.4454;4;/api/attack;../../../etc/passwd;POST;0;0.2099;87;1;26;1;2;1;1;0;Medium;api;14622.11;30;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 16:37:28;80.82.77.139;/login;3332.51;41820.76;3778;0.3673;6;/api/attack;../../../etc/passwd;GET;0;0.2868;95;2;38;1;1;0;1;1;Medium;api;12980.81;36;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 12:02:38;185.165.29.102;/search;14806.11;55200.61;772;0.3155;10;/api/attack;../../../etc/passwd;DELETE;0;0.3004;90;3;0;0;2;1;0;1;High;api;12680.4;12;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 06:03:56;23.94.38.115;/login;16594.41;20106.96;2009;0.209;8;/api/attack;../../../etc/passwd;GET;0;0.4054;92;2;15;1;3;1;2;0;Medium;api;23762.28;20;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 21:39:39;45.142.212.10;/api/sensitive;5031.82;67531.8;3269;0.3583;6;/api/attack;id=1' OR '1'='1;POST;1;0.4687;88;3;0;0;2;1;1;1;High;api;19974.3;15;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 13:04:20;80.82.77.139;/search;9499.37;42174.57;1592;0.2437;1;/api/attack;q=<script>;DELETE;0;0.1616;71;5;0;0;1;1;2;0;High;api;32240.13;44;0;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-08 11:09:47;45.155.205.233;/api/sensitive;5256.54;29583.85;1854;0.3811;5;/api/attack;id=1' OR '1'='1;POST;18;0.4009;100;4;0;0;3;0;2;0;High;api;25368.81;47;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 11:55:20;80.82.77.139;/search;8723.45;5253.83;2060;0.2824;5;/api/attack;../../../etc/passwd;DELETE;0;0.4299;86;4;0;0;3;0;0;0;High;web;11351.55;27;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 10:48:32;80.82.77.139;/api/sensitive;1897.46;96236.88;1996;0.1049;1;/api/attack;id=1' OR '1'='1;DELETE;19;0.1887;98;2;0;0;2;1;2;1;Medium;web;44188.77;10;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 04:55:38;23.94.38.115;/api/sensitive;6407.29;54943.89;1276;0.1475;1;/api/attack;id=1' OR '1'='1;POST;9;0.3381;98;3;0;0;0;0;0;1;Medium;api;22238.24;13;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 21:55:02;80.82.77.139;/search;18443.98;3327.58;4429;0.2279;3;/api/attack;q=<script>;GET;0;0.3694;89;5;0;0;0;1;2;1;High;api;12922.46;10;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 10:22:16;45.155.205.233;/search;14325.83;56508.26;1378;0.0788;3;/api/attack;q=<script>;PUT;0;0.1491;82;4;0;0;3;0;2;1;Medium;web;19323.03;32;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-07 18:33:45;45.155.205.233;/search;15646.8;56113.78;1559;0.1801;4;/api/attack;q=<script>;POST;0;0.209;87;2;0;0;1;0;0;1;High;web;42725.03;25;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-07 16:52:12;94.102.61.78;/search;8112.71;43342.71;4196;0.4428;2;/api/attack;../../../etc/passwd;POST;0;0.2944;92;5;0;0;1;0;1;1;Medium;web;23787.69;11;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 08:28:51;45.33.22.11;/api/sensitive;11048.87;91592.02;4593;0.0855;4;/api/attack;id=1' OR '1'='1;PUT;7;0.2916;86;5;0;0;1;0;0;0;Medium;web;20166.92;49;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 05:32:29;80.82.77.139;/login;17661.56;28705.31;2260;0.2265;9;/api/attack;../../../etc/passwd;PUT;0;0.4861;82;4;35;1;2;0;1;1;Medium;api;10351.09;32;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 15:01:30;185.165.29.102;/search;1419.37;52926.78;2956;0.3379;6;/api/attack;../../../etc/passwd;GET;0;0.3528;85;2;0;0;2;0;2;1;High;api;9792.77;18;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 18:13:52;94.102.61.78;/search;2670.05;13533.32;3849;0.3492;9;/api/attack;../../../etc/passwd;GET;0;0.397;85;4;0;0;1;1;1;0;High;web;16918.65;25;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 05:12:36;185.165.29.102;/search;11570.92;83335.36;977;0.2247;9;/api/attack;../../../etc/passwd;PUT;0;0.4422;90;5;0;0;2;1;2;1;High;api;10978.09;35;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 22:02:55;5.188.86.45;/search;8021.22;19741.31;2387;0.4923;5;/api/attack;../../../etc/passwd;DELETE;0;0.4611;86;4;0;0;0;1;1;1;High;api;38289.38;29;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 08:07:50;185.130.5.253;/search;15374.18;19417.34;2159;0.4122;9;/api/attack;q=<script>;DELETE;0;0.1911;85;2;0;0;1;1;2;1;Medium;api;27299.44;17;0;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-07 19:38:58;80.82.77.139;/api/sensitive;503.65;97370.67;3263;0.2853;4;/api/attack;id=1' OR '1'='1;POST;1;0.4206;93;4;0;0;1;0;1;1;Medium;web;34238.11;33;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 20:07:25;45.155.205.233;/search;7166.53;89725.71;2722;0.26;6;/api/attack;q=<script>;PUT;0;0.1844;71;1;0;0;1;0;0;1;Medium;api;25952.74;30;1;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-07 23:37:24;5.188.86.45;/api/sensitive;14234.24;86605.78;2695;0.0728;4;/api/attack;id=1' OR '1'='1;PUT;11;0.2525;92;2;0;0;0;1;0;1;High;web;42494.06;16;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 15:29:45;23.94.38.115;/login;3773.6;7958.77;508;0.073;3;/api/attack;../../../etc/passwd;PUT;0;0.2379;88;5;18;1;2;1;1;1;Medium;api;12630.77;41;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 17:26:30;185.165.29.102;/search;5245.96;40376.47;3661;0.212;2;/api/attack;../../../etc/passwd;POST;0;0.2322;97;3;0;0;1;1;2;0;High;api;10614.26;11;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 03:49:06;80.82.77.139;/search;3546.13;72232.89;1560;0.2757;7;/api/attack;../../../etc/passwd;POST;0;0.2793;94;4;0;0;3;1;2;1;Medium;api;10862.06;38;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 09:02:10;185.165.29.102;/login;9258.15;22226.52;2039;0.331;2;/api/attack;../../../etc/passwd;PUT;0;0.2475;95;4;29;1;3;1;1;0;Medium;api;22087.81;19;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 07:48:40;45.142.212.10;/search;5937.31;26432.52;4048;0.2766;1;/api/attack;../../../etc/passwd;POST;0;0.2207;95;1;0;0;0;0;2;1;High;web;41622.47;27;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 12:48:27;45.142.212.10;/search;4973.52;18245.21;3078;0.4835;8;/api/attack;q=<script>;PUT;0;0.2509;80;1;0;0;1;0;2;1;Medium;api;25453.64;13;0;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 12:51:58;185.165.29.102;/search;1731.07;95445.99;4842;0.0756;2;/api/attack;../../../etc/passwd;GET;0;0.3952;99;1;0;0;3;1;2;0;Medium;web;49536.24;46;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 04:47:18;45.142.212.10;/login;16243.54;23748.24;4577;0.2508;4;/api/attack;../../../etc/passwd;POST;0;0.1649;90;5;17;1;1;1;2;0;Medium;web;24900.8;25;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 21:39:49;45.142.212.10;/search;10249.39;7675.47;2165;0.2737;3;/api/attack;../../../etc/passwd;PUT;0;0.2672;94;1;0;0;1;0;2;1;High;web;33427.35;31;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 03:04:02;45.142.212.10;/api/sensitive;11411.56;18357.21;2754;0.3479;6;/api/attack;id=1' OR '1'='1;GET;2;0.2798;91;1;0;0;1;0;2;0;Medium;web;6725.33;13;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 16:12:17;185.130.5.253;/search;15880.2;82476.27;1759;0.4754;8;/api/attack;../../../etc/passwd;PUT;0;0.4654;98;4;0;0;2;1;1;1;High;web;37803.49;31;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 06:28:29;5.188.86.45;/search;16639.98;22301.07;3207;0.096;6;/api/attack;../../../etc/passwd;POST;0;0.4107;94;2;0;0;0;0;0;1;High;api;16444.64;15;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 19:48:22;103.45.67.89;/api/sensitive;10335.73;86651.21;4133;0.2313;3;/api/attack;id=1' OR '1'='1;DELETE;7;0.2246;88;1;0;0;3;0;1;1;Medium;api;29534.97;28;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 08:45:48;80.82.77.139;/login;9785.83;2669.58;542;0.2332;7;/api/attack;../../../etc/passwd;POST;0;0.1209;88;5;19;1;1;0;0;0;Medium;web;28312.99;33;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 16:52:55;80.82.77.139;/login;10501.04;6597.94;4075;0.121;6;/api/attack;../../../etc/passwd;PUT;0;0.3514;94;1;12;1;0;0;1;1;Medium;web;42542.6;16;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 05:38:22;185.130.5.253;/search;17845.87;7228.4;1976;0.2139;4;/api/attack;../../../etc/passwd;DELETE;0;0.288;87;1;0;0;3;1;1;1;Medium;web;24880.08;18;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 12:02:13;185.130.5.253;/login;3774.05;46997.51;756;0.303;10;/api/attack;../../../etc/passwd;PUT;0;0.1499;80;5;23;1;0;1;1;0;Medium;web;18852.24;48;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 12:38:32;45.142.212.10;/search;2823.59;57612.52;600;0.4389;6;/api/attack;../../../etc/passwd;POST;0;0.2969;88;4;0;0;0;0;1;0;Medium;web;26166.93;13;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 15:06:40;5.188.86.45;/search;2649.97;86617.4;3554;0.4479;6;/api/attack;../../../etc/passwd;POST;0;0.394;94;2;0;0;2;1;2;1;Medium;web;16767.58;19;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 00:14:09;45.142.212.10;/search;19143.87;52279.1;720;0.4439;3;/api/attack;../../../etc/passwd;GET;0;0.2295;95;4;0;0;1;1;0;1;High;api;12203.19;32;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 23:43:07;185.130.5.253;/login;14045.6;27762.54;1368;0.3088;4;/api/attack;../../../etc/passwd;GET;0;0.4003;93;1;29;1;0;0;0;1;High;web;10441.2;27;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 03:28:00;5.188.86.45;/search;10732.5;66963.31;539;0.4911;10;/api/attack;../../../etc/passwd;PUT;0;0.1879;87;4;0;0;0;0;0;1;High;api;39909.97;35;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 07:49:56;45.142.212.10;/search;10974.13;58052.76;2770;0.3686;1;/api/attack;q=<script>;PUT;0;0.4349;71;4;0;0;3;1;2;1;High;api;43965.65;15;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 12:45:59;185.165.29.102;/search;12172.95;43083.3;3778;0.3794;1;/api/attack;q=<script>;POST;0;0.1402;75;1;0;0;3;0;1;1;High;api;11219.1;40;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 09:48:44;5.188.86.45;/search;3569.7;48275.13;3378;0.4729;10;/api/attack;../../../etc/passwd;GET;0;0.3948;85;2;0;0;1;0;0;0;High;api;22696.32;36;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 01:07:03;5.188.86.45;/search;8332.32;42604.43;1142;0.2244;5;/api/attack;../../../etc/passwd;DELETE;0;0.3394;95;4;0;0;2;1;1;1;High;web;43165.4;27;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 12:16:53;94.102.61.78;/login;7178.89;47223.27;642;0.1344;10;/api/attack;../../../etc/passwd;POST;0;0.4575;88;4;14;1;2;1;2;1;Medium;web;33748.95;31;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 05:37:56;185.130.5.253;/api/sensitive;16912.32;63153.03;1567;0.2848;7;/api/attack;id=1' OR '1'='1;POST;7;0.3959;95;4;0;0;0;1;2;1;Medium;web;19954.58;29;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 20:30:10;45.33.22.11;/api/sensitive;16741.25;30198.95;2136;0.3225;2;/api/attack;id=1' OR '1'='1;POST;5;0.3893;96;2;0;0;2;1;0;0;Medium;web;8290.88;24;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 16:11:49;45.142.212.10;/login;880.46;69732.5;2727;0.3004;1;/api/attack;../../../etc/passwd;PUT;0;0.4482;87;3;31;1;1;1;2;0;Medium;api;26385.51;25;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 08:40:14;5.188.86.45;/search;1921.37;14776.33;2760;0.4517;9;/api/attack;../../../etc/passwd;PUT;0;0.1932;87;1;0;0;1;1;1;1;Medium;api;20109.09;14;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 07:03:35;23.94.38.115;/api/sensitive;1782.55;49850.65;2849;0.0525;4;/api/attack;id=1' OR '1'='1;DELETE;2;0.379;95;1;0;0;0;1;0;1;High;web;40930.44;39;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 08:24:39;185.165.29.102;/login;18055.5;18639.72;1586;0.4232;8;/api/attack;../../../etc/passwd;DELETE;0;0.1089;95;2;47;1;3;1;1;1;High;web;8571.8;11;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 08:58:56;185.165.29.102;/search;7399.63;14350.94;2656;0.436;6;/api/attack;../../../etc/passwd;PUT;0;0.4123;91;4;0;0;0;0;0;0;Medium;web;31126.24;48;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 23:38:25;80.82.77.139;/search;761.5;65476.57;822;0.3247;5;/api/attack;../../../etc/passwd;DELETE;0;0.3314;100;5;0;0;0;0;2;0;Medium;api;42887.38;34;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 09:27:26;5.188.86.45;/search;8657.93;39853.89;4605;0.2836;3;/api/attack;q=<script>;PUT;0;0.177;72;2;0;0;0;0;2;1;High;web;16442.51;50;0;MEDIUM;attack;simulated_attack
+DDoS;2026-05-07 15:37:18;45.155.205.233;/search;19676.32;87164.1;4151;0.4912;10;/api/attack;../../../etc/passwd;GET;0;0.1949;85;5;0;0;2;0;2;1;Medium;api;38971.13;15;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 05:20:05;45.33.22.11;/search;11800.64;26176.32;3696;0.3938;5;/api/attack;../../../etc/passwd;DELETE;0;0.2483;87;4;0;0;0;1;2;1;Medium;api;36781.58;13;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 20:51:47;45.142.212.10;/search;1876.51;50766.32;3925;0.328;6;/api/attack;q=<script>;POST;0;0.3738;77;4;0;0;1;0;1;1;High;web;25697.23;37;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 00:17:59;80.82.77.139;/search;14934.37;13893.21;4014;0.1457;4;/api/attack;../../../etc/passwd;POST;0;0.1995;100;5;0;0;1;1;1;0;Medium;web;29301.42;13;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 00:14:30;23.94.38.115;/api/sensitive;11213.69;5945.35;1335;0.1775;8;/api/attack;id=1' OR '1'='1;PUT;4;0.2522;95;1;0;0;3;0;2;1;High;web;36421.28;23;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 01:20:36;45.142.212.10;/search;15669.81;12173.3;3711;0.0815;4;/api/attack;../../../etc/passwd;PUT;0;0.1876;89;1;0;0;0;0;2;0;Medium;api;36320.79;43;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 12:23:27;80.82.77.139;/search;707.28;69026.34;2650;0.4389;10;/api/attack;../../../etc/passwd;DELETE;0;0.2094;95;4;0;0;2;0;0;1;Medium;web;48830.5;13;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 12:20:56;45.33.22.11;/search;7391.59;3880.07;1124;0.2675;1;/api/attack;../../../etc/passwd;PUT;0;0.3396;93;1;0;0;0;0;2;1;Medium;api;24801.57;13;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 01:03:25;103.45.67.89;/search;1901.25;59963.92;1637;0.3921;1;/api/attack;q=<script>;DELETE;0;0.4402;87;3;0;0;1;0;0;0;High;web;35137.66;30;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 08:13:15;45.33.22.11;/search;3126.44;8604.96;3637;0.1415;8;/api/attack;../../../etc/passwd;POST;0;0.1908;98;2;0;0;2;0;2;1;High;web;9113.4;47;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 13:10:07;45.142.212.10;/search;17525.95;84835.17;761;0.2182;8;/api/attack;q=<script>;POST;0;0.2868;73;5;0;0;0;1;1;1;Medium;web;47502.96;21;1;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 01:47:49;23.94.38.115;/search;18299.34;95803.32;3272;0.2072;5;/api/attack;../../../etc/passwd;DELETE;0;0.3337;100;5;0;0;0;0;1;1;Medium;api;25094.6;15;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 00:28:12;45.142.212.10;/search;13015.89;11869.8;2095;0.0994;8;/api/attack;q=<script>;DELETE;0;0.1134;76;1;0;0;3;1;2;1;Medium;web;7690.14;50;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-07 22:55:20;45.33.22.11;/search;8774.41;9253.0;895;0.3939;5;/api/attack;../../../etc/passwd;DELETE;0;0.1146;93;4;0;0;3;0;0;1;Medium;web;39671.52;44;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 15:11:18;5.188.86.45;/api/sensitive;3852.64;39438.68;4496;0.4966;10;/api/attack;id=1' OR '1'='1;DELETE;7;0.3882;95;4;0;0;0;1;0;1;Medium;web;42707.52;36;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 20:13:35;80.82.77.139;/search;3197.02;62457.52;692;0.4876;8;/api/attack;q=<script>;PUT;0;0.4371;85;5;0;0;2;1;0;1;High;api;45897.4;24;0;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 00:44:58;45.155.205.233;/login;9255.38;56749.69;3239;0.1985;4;/api/attack;../../../etc/passwd;GET;0;0.2561;83;3;14;1;1;1;0;0;Medium;web;6754.33;17;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 09:21:46;45.33.22.11;/api/sensitive;1339.51;93771.62;2363;0.4634;2;/api/attack;id=1' OR '1'='1;POST;7;0.4017;92;1;0;0;2;1;0;0;High;api;19611.39;12;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 14:32:06;103.45.67.89;/api/sensitive;10449.62;6723.11;548;0.4715;4;/api/attack;id=1' OR '1'='1;GET;20;0.2855;94;3;0;0;3;0;0;0;Medium;web;21352.92;12;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 17:58:22;80.82.77.139;/api/sensitive;5416.79;60987.36;4387;0.2646;8;/api/attack;id=1' OR '1'='1;GET;11;0.2736;93;5;0;0;2;0;2;1;Medium;api;28413.0;10;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 23:22:49;5.188.86.45;/login;7941.18;30050.0;1281;0.2872;10;/api/attack;../../../etc/passwd;POST;0;0.4893;94;4;17;1;0;1;2;1;Medium;api;35367.67;27;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 03:30:37;45.142.212.10;/login;5716.93;5393.54;1164;0.4705;7;/api/attack;../../../etc/passwd;POST;0;0.147;81;2;38;1;3;0;1;1;High;web;29462.76;46;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 06:17:18;23.94.38.115;/login;14959.14;26252.0;1676;0.0692;2;/api/attack;../../../etc/passwd;DELETE;0;0.451;82;4;11;1;2;0;0;1;High;api;18445.01;18;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 01:20:10;185.165.29.102;/api/sensitive;4633.59;95987.43;2337;0.4646;10;/api/attack;id=1' OR '1'='1;DELETE;15;0.2564;90;5;0;0;2;0;0;1;High;api;45632.32;10;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 11:44:34;80.82.77.139;/search;9716.66;35400.36;1168;0.2578;1;/api/attack;../../../etc/passwd;POST;0;0.2605;94;2;0;0;2;1;2;1;High;web;37830.15;19;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 21:07:22;23.94.38.115;/search;6560.52;52966.43;2739;0.2199;8;/api/attack;q=<script>;GET;0;0.2626;70;3;0;0;2;0;2;0;High;api;19386.14;36;1;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 14:42:59;45.142.212.10;/login;14072.63;45354.06;4566;0.3615;6;/api/attack;../../../etc/passwd;DELETE;0;0.258;91;4;34;1;1;1;1;1;High;web;33514.91;28;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 16:39:11;45.155.205.233;/login;18007.87;24958.65;4663;0.1447;8;/api/attack;../../../etc/passwd;POST;0;0.1616;85;5;39;1;1;1;0;0;High;web;8466.74;35;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 22:17:29;103.45.67.89;/search;16208.13;92613.08;762;0.4232;2;/api/attack;../../../etc/passwd;POST;0;0.2003;86;3;0;0;1;1;0;1;Medium;web;28589.14;40;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 09:30:51;80.82.77.139;/search;17313.59;38933.76;4031;0.4919;5;/api/attack;../../../etc/passwd;GET;0;0.3999;97;3;0;0;1;0;0;0;High;api;34647.56;40;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 18:01:08;45.142.212.10;/api/sensitive;14887.22;71234.97;2203;0.3895;10;/api/attack;id=1' OR '1'='1;GET;13;0.1011;91;3;0;0;3;1;1;1;Medium;api;38189.84;46;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 15:50:54;23.94.38.115;/login;18534.27;2426.96;1091;0.1031;4;/api/attack;../../../etc/passwd;POST;0;0.2375;85;5;38;1;1;0;1;0;High;api;33162.57;17;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 19:28:11;185.130.5.253;/search;5931.87;36401.81;2076;0.451;8;/api/attack;../../../etc/passwd;POST;0;0.3807;88;3;0;0;1;0;1;0;Medium;web;24674.84;45;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 01:11:07;103.45.67.89;/api/sensitive;6212.38;34708.86;1338;0.1324;7;/api/attack;id=1' OR '1'='1;DELETE;18;0.2893;90;1;0;0;2;0;0;0;High;web;18030.03;40;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 21:32:39;80.82.77.139;/search;8529.06;53294.5;1452;0.0859;1;/api/attack;../../../etc/passwd;POST;0;0.2028;92;4;0;0;1;1;2;1;High;web;35825.07;31;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 07:17:44;185.165.29.102;/login;3792.46;24133.95;1752;0.0909;10;/api/attack;../../../etc/passwd;DELETE;0;0.4304;83;1;34;1;1;0;1;0;Medium;web;9664.11;48;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 06:41:01;45.155.205.233;/search;18728.93;34330.73;813;0.0877;7;/api/attack;q=<script>;PUT;0;0.3304;84;4;0;0;3;1;0;0;High;api;31154.19;32;0;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-07 18:34:36;45.33.22.11;/login;18537.34;98121.12;4670;0.1592;10;/api/attack;../../../etc/passwd;POST;0;0.2552;86;1;24;1;3;0;1;0;Medium;api;31110.88;49;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 09:25:41;103.45.67.89;/search;5742.44;93006.82;3049;0.1347;2;/api/attack;q=<script>;PUT;0;0.2305;87;5;0;0;0;0;1;1;Medium;web;39105.7;27;0;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-08 07:20:36;5.188.86.45;/api/sensitive;11941.31;3434.37;2634;0.4242;10;/api/attack;id=1' OR '1'='1;GET;5;0.2471;86;3;0;0;0;1;0;1;Medium;web;17605.06;10;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 07:08:35;23.94.38.115;/api/sensitive;16100.3;37202.74;2264;0.2554;9;/api/attack;id=1' OR '1'='1;GET;9;0.276;100;1;0;0;2;1;2;0;Medium;api;13982.57;18;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 22:17:24;185.165.29.102;/login;11260.49;64144.44;538;0.108;10;/api/attack;../../../etc/passwd;PUT;0;0.3549;93;4;28;1;1;1;0;0;High;web;26633.87;13;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 21:52:59;103.45.67.89;/login;15493.6;19571.28;3152;0.3696;8;/api/attack;../../../etc/passwd;DELETE;0;0.1884;81;2;47;1;2;1;0;1;Medium;web;11234.13;24;1;HIGH;attack;simulated_attack
+DDoS;2026-05-07 23:02:01;5.188.86.45;/search;9865.1;24796.22;4624;0.0748;1;/api/attack;../../../etc/passwd;GET;0;0.2473;95;5;0;0;0;1;1;1;Medium;api;5525.44;15;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 07:51:17;185.130.5.253;/search;15849.71;52762.38;2025;0.2499;8;/api/attack;../../../etc/passwd;DELETE;0;0.3068;86;2;0;0;3;0;0;0;Medium;web;10162.08;24;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 05:24:03;23.94.38.115;/search;16153.05;90954.71;4528;0.1156;9;/api/attack;../../../etc/passwd;PUT;0;0.4412;94;2;0;0;3;0;2;1;High;web;48648.61;30;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 13:02:35;23.94.38.115;/search;2659.71;74565.76;4337;0.3196;7;/api/attack;q=<script>;GET;0;0.2539;84;1;0;0;2;1;2;1;High;web;42735.91;49;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 10:19:29;45.142.212.10;/search;13104.35;98589.86;4289;0.3889;6;/api/attack;../../../etc/passwd;POST;0;0.2495;88;4;0;0;0;0;1;1;High;web;14063.14;10;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 14:26:24;45.142.212.10;/search;19657.82;25631.42;2350;0.2389;6;/api/attack;q=<script>;POST;0;0.4366;86;1;0;0;3;0;1;0;Medium;api;34079.95;47;0;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 05:20:43;80.82.77.139;/login;4127.32;77607.51;4988;0.3265;10;/api/attack;../../../etc/passwd;DELETE;0;0.11;84;2;46;1;0;0;1;0;Medium;api;36888.54;24;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 12:13:00;94.102.61.78;/search;18288.59;40841.27;1469;0.1978;8;/api/attack;../../../etc/passwd;DELETE;0;0.1332;89;3;0;0;3;1;2;0;Medium;api;42610.12;10;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 10:18:47;5.188.86.45;/login;11029.11;42994.88;1617;0.3731;6;/api/attack;../../../etc/passwd;PUT;0;0.1609;92;3;24;1;1;1;1;1;High;web;11085.11;16;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 22:09:36;94.102.61.78;/api/sensitive;11955.88;94743.89;670;0.0721;3;/api/attack;id=1' OR '1'='1;DELETE;8;0.3853;88;4;0;0;1;1;1;1;Medium;web;38876.87;29;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 23:04:40;23.94.38.115;/login;8522.55;59691.03;1710;0.2259;10;/api/attack;../../../etc/passwd;POST;0;0.2744;93;3;30;1;0;1;2;1;Medium;web;7903.3;17;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 03:52:31;185.130.5.253;/search;17397.33;15489.23;2561;0.0828;4;/api/attack;q=<script>;GET;0;0.1249;85;5;0;0;3;0;1;0;High;api;36946.79;12;1;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-07 22:14:23;23.94.38.115;/search;4196.12;99034.35;3692;0.2604;6;/api/attack;../../../etc/passwd;PUT;0;0.4181;89;1;0;0;1;1;2;1;High;api;24748.25;21;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 22:59:25;5.188.86.45;/search;9463.15;36312.07;4057;0.3935;8;/api/attack;../../../etc/passwd;GET;0;0.3308;94;5;0;0;2;1;1;1;Medium;api;22432.17;50;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 18:06:35;5.188.86.45;/search;1278.98;46645.95;1068;0.0639;8;/api/attack;../../../etc/passwd;POST;0;0.4767;88;1;0;0;0;1;1;0;Medium;api;46738.32;29;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 01:30:31;23.94.38.115;/search;15253.59;33435.15;618;0.1603;1;/api/attack;q=<script>;GET;0;0.1865;81;5;0;0;1;1;2;1;Medium;api;20954.66;35;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 03:30:56;45.142.212.10;/search;15352.81;80276.12;2905;0.0846;3;/api/attack;../../../etc/passwd;DELETE;0;0.4894;95;3;0;0;3;1;2;0;High;web;47212.09;26;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 16:58:26;23.94.38.115;/search;14105.51;74321.93;3966;0.2211;7;/api/attack;../../../etc/passwd;PUT;0;0.2178;87;4;0;0;3;0;0;0;Medium;web;7490.57;33;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 02:52:25;80.82.77.139;/search;14625.93;27651.28;3976;0.3286;6;/api/attack;q=<script>;POST;0;0.3743;75;3;0;0;1;0;2;1;High;web;31606.51;40;1;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-08 07:49:22;45.155.205.233;/api/sensitive;10316.01;53464.19;1299;0.393;5;/api/attack;id=1' OR '1'='1;GET;20;0.3561;93;2;0;0;2;1;2;1;Medium;api;49494.96;27;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 13:28:02;5.188.86.45;/login;16034.77;51588.69;2476;0.1418;4;/api/attack;../../../etc/passwd;PUT;0;0.2847;88;3;27;1;1;0;1;1;High;api;6031.04;14;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 09:45:09;80.82.77.139;/search;17024.46;35633.28;1571;0.2832;4;/api/attack;q=<script>;PUT;0;0.3886;89;3;0;0;3;1;2;0;Medium;web;43832.44;25;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 09:52:05;45.33.22.11;/search;19264.67;28939.1;4672;0.339;4;/api/attack;q=<script>;DELETE;0;0.3123;75;2;0;0;3;0;1;1;High;api;25947.42;50;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 02:39:24;103.45.67.89;/search;15318.52;21714.79;4229;0.3138;8;/api/attack;q=<script>;GET;0;0.1509;83;4;0;0;3;0;1;0;Medium;api;46920.97;21;1;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 14:06:43;23.94.38.115;/login;7298.2;14437.7;2362;0.2074;10;/api/attack;../../../etc/passwd;GET;0;0.1341;89;5;40;1;3;0;1;0;High;web;29351.41;46;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 15:24:10;94.102.61.78;/api/sensitive;11796.2;50327.29;3401;0.4014;9;/api/attack;id=1' OR '1'='1;GET;18;0.1505;94;5;0;0;0;1;1;0;Medium;web;42575.44;16;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 05:38:52;185.165.29.102;/search;16293.96;88037.02;4988;0.1682;1;/api/attack;q=<script>;DELETE;0;0.1243;77;1;0;0;1;1;0;0;High;api;34864.79;49;1;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 00:26:44;185.165.29.102;/search;9026.45;14161.46;1042;0.4098;3;/api/attack;../../../etc/passwd;POST;0;0.468;94;5;0;0;1;0;1;1;High;web;43577.05;19;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 17:51:48;5.188.86.45;/api/sensitive;14844.33;26371.06;1499;0.4691;5;/api/attack;id=1' OR '1'='1;DELETE;13;0.1756;87;5;0;0;1;0;0;0;Medium;api;8601.92;16;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 20:05:21;185.130.5.253;/search;9187.14;97289.67;2443;0.1505;6;/api/attack;q=<script>;POST;0;0.4888;73;4;0;0;0;0;1;0;High;api;16143.39;23;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 04:26:44;45.33.22.11;/search;1427.35;21848.76;4939;0.3228;3;/api/attack;q=<script>;POST;0;0.4925;82;4;0;0;1;0;1;0;High;web;20128.63;11;0;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 13:04:21;185.165.29.102;/search;12915.09;40005.47;4577;0.4281;9;/api/attack;../../../etc/passwd;GET;0;0.3201;93;3;0;0;0;1;0;0;High;web;5075.1;26;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 21:42:30;185.130.5.253;/search;17191.45;9735.63;4738;0.1333;9;/api/attack;q=<script>;DELETE;0;0.3305;71;4;0;0;3;0;0;1;Medium;api;5953.64;47;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 06:58:39;185.130.5.253;/search;11448.75;88422.37;4570;0.116;1;/api/attack;q=<script>;PUT;0;0.176;81;4;0;0;2;1;2;0;High;api;38412.45;26;0;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-07 20:36:56;80.82.77.139;/api/sensitive;12118.03;74501.35;2044;0.3987;3;/api/attack;id=1' OR '1'='1;DELETE;7;0.4444;97;3;0;0;1;0;2;0;Medium;api;49865.23;42;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 10:43:35;94.102.61.78;/search;1168.96;66681.15;850;0.4171;1;/api/attack;../../../etc/passwd;POST;0;0.456;89;4;0;0;1;0;0;1;High;api;42159.6;40;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 08:41:20;185.130.5.253;/search;18658.55;56058.42;2402;0.2949;6;/api/attack;q=<script>;POST;0;0.419;87;2;0;0;1;1;0;1;High;web;26244.89;32;1;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 00:18:54;103.45.67.89;/search;18953.89;74201.05;3848;0.4253;4;/api/attack;../../../etc/passwd;PUT;0;0.3329;86;4;0;0;2;1;2;0;High;api;30654.77;35;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 03:57:01;45.33.22.11;/search;18548.1;14066.62;3244;0.1893;1;/api/attack;../../../etc/passwd;PUT;0;0.394;99;1;0;0;1;1;0;0;High;api;42634.44;40;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 10:30:54;94.102.61.78;/search;3030.92;89591.72;551;0.3308;6;/api/attack;../../../etc/passwd;PUT;0;0.2162;95;4;0;0;3;1;1;1;High;api;31642.0;40;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 06:34:32;185.165.29.102;/search;9766.14;18587.69;3118;0.1635;3;/api/attack;../../../etc/passwd;DELETE;0;0.2242;89;1;0;0;2;0;0;0;Medium;web;39182.41;15;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 22:16:41;5.188.86.45;/search;15422.01;70270.14;814;0.4325;4;/api/attack;../../../etc/passwd;DELETE;0;0.4771;91;5;0;0;1;0;0;1;Medium;api;21677.07;15;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 00:56:48;45.33.22.11;/search;15588.35;45717.59;1725;0.2125;3;/api/attack;q=<script>;GET;0;0.331;87;1;0;0;1;1;1;1;High;api;21929.84;45;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-07 20:03:41;23.94.38.115;/search;17305.02;25416.57;4195;0.147;7;/api/attack;../../../etc/passwd;POST;0;0.2041;99;4;0;0;2;0;0;0;High;web;28970.67;46;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 20:05:54;5.188.86.45;/search;9675.92;7423.56;3230;0.4043;2;/api/attack;q=<script>;GET;0;0.2848;90;3;0;0;3;0;1;0;Medium;web;32591.52;10;1;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 05:20:48;45.142.212.10;/search;8329.79;58335.71;693;0.4951;2;/api/attack;../../../etc/passwd;DELETE;0;0.204;89;4;0;0;1;1;1;0;High;api;32650.75;11;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 09:36:41;45.155.205.233;/search;14655.42;68781.57;1174;0.2452;10;/api/attack;q=<script>;DELETE;0;0.1476;88;5;0;0;2;0;1;1;Medium;web;9343.66;14;1;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 08:37:07;5.188.86.45;/login;7972.35;77755.77;1704;0.3905;6;/api/attack;../../../etc/passwd;POST;0;0.4431;87;2;29;1;0;1;0;0;Medium;api;27137.19;25;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 16:20:29;45.33.22.11;/search;11740.72;69502.72;673;0.2125;4;/api/attack;q=<script>;DELETE;0;0.4179;83;3;0;0;0;1;2;1;High;api;21921.61;31;1;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-07 16:32:13;45.155.205.233;/login;18296.18;20318.42;4718;0.09;4;/api/attack;../../../etc/passwd;DELETE;0;0.4917;85;2;33;1;0;1;2;1;High;api;12859.07;28;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 10:52:03;94.102.61.78;/api/sensitive;11824.06;35309.19;3001;0.1213;5;/api/attack;id=1' OR '1'='1;PUT;4;0.4995;96;4;0;0;1;0;1;1;Medium;web;35248.93;39;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 10:55:49;94.102.61.78;/search;17309.41;16664.79;1062;0.2295;3;/api/attack;q=<script>;DELETE;0;0.223;75;3;0;0;1;0;2;0;Medium;api;28874.22;18;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 00:05:38;185.130.5.253;/search;14554.29;16769.52;3289;0.4753;3;/api/attack;../../../etc/passwd;DELETE;0;0.3817;95;3;0;0;2;1;0;1;Medium;web;46085.43;29;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 20:57:03;45.33.22.11;/search;4931.48;91944.2;2342;0.3576;6;/api/attack;../../../etc/passwd;GET;0;0.4754;96;3;0;0;2;0;1;0;Medium;api;37336.3;11;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 22:33:04;45.142.212.10;/api/sensitive;18091.61;25513.65;3344;0.0642;8;/api/attack;id=1' OR '1'='1;PUT;20;0.3895;89;1;0;0;3;1;2;0;Medium;api;7168.38;12;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 09:31:31;185.165.29.102;/api/sensitive;6586.17;94109.19;4851;0.2845;10;/api/attack;id=1' OR '1'='1;PUT;11;0.3409;85;4;0;0;2;1;0;1;Medium;api;11194.54;18;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 22:43:18;185.165.29.102;/search;7307.92;90384.3;2599;0.2233;1;/api/attack;../../../etc/passwd;DELETE;0;0.31;89;4;0;0;1;1;1;1;Medium;api;13148.59;43;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 17:34:41;45.33.22.11;/search;6669.94;80707.81;3644;0.3583;2;/api/attack;../../../etc/passwd;PUT;0;0.2126;90;2;0;0;0;0;2;1;Medium;api;44620.75;27;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 20:09:51;45.33.22.11;/search;9730.97;50261.19;851;0.213;10;/api/attack;q=<script>;GET;0;0.1063;88;4;0;0;0;1;0;0;Medium;api;41173.95;46;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 13:09:04;45.33.22.11;/search;8450.65;29038.01;2301;0.2517;2;/api/attack;q=<script>;PUT;0;0.4493;76;3;0;0;2;1;1;1;High;api;5281.28;40;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-07 15:25:59;5.188.86.45;/search;14205.2;29462.6;4319;0.2227;8;/api/attack;q=<script>;POST;0;0.2513;88;4;0;0;3;0;1;0;Medium;web;42370.45;34;1;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-07 23:10:39;80.82.77.139;/search;6046.0;72881.15;2908;0.1709;7;/api/attack;../../../etc/passwd;PUT;0;0.4719;92;1;0;0;1;0;0;1;Medium;api;34268.12;19;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 03:29:29;103.45.67.89;/search;15561.7;90958.91;2021;0.1253;10;/api/attack;../../../etc/passwd;PUT;0;0.429;91;4;0;0;3;1;2;1;Medium;web;42558.86;41;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 13:07:42;5.188.86.45;/search;11234.25;9745.49;3291;0.3005;9;/api/attack;q=<script>;POST;0;0.3429;75;4;0;0;3;0;0;0;High;api;41832.06;17;1;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 05:34:43;23.94.38.115;/login;2026.05;84246.96;2347;0.1672;7;/api/attack;../../../etc/passwd;POST;0;0.2783;88;1;37;1;2;1;2;1;Medium;api;25839.94;29;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 13:53:04;103.45.67.89;/search;8912.01;57568.9;1723;0.3946;10;/api/attack;q=<script>;POST;0;0.2956;72;1;0;0;0;1;0;0;Medium;web;35207.37;48;0;MEDIUM;attack;simulated_attack
+DDoS;2026-05-07 23:40:15;45.142.212.10;/search;16905.18;62652.46;4498;0.3753;6;/api/attack;../../../etc/passwd;POST;0;0.3591;95;4;0;0;0;0;0;0;High;web;30119.19;43;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 12:20:15;45.155.205.233;/login;18620.63;61443.78;4914;0.0936;7;/api/attack;../../../etc/passwd;GET;0;0.1949;83;2;37;1;3;0;2;1;Medium;web;39826.11;26;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 10:05:56;45.142.212.10;/search;8348.99;40139.47;3365;0.3142;5;/api/attack;../../../etc/passwd;GET;0;0.4758;95;3;0;0;1;0;1;0;Medium;api;41769.09;28;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 05:22:56;185.130.5.253;/api/sensitive;13162.35;89272.74;3382;0.4393;2;/api/attack;id=1' OR '1'='1;GET;7;0.2326;88;4;0;0;3;1;0;1;High;api;43595.01;21;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 12:40:51;103.45.67.89;/login;18153.77;71709.81;3687;0.2628;7;/api/attack;../../../etc/passwd;GET;0;0.2909;85;5;15;1;3;0;0;0;Medium;api;34287.96;37;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 02:45:28;185.165.29.102;/search;11717.99;86722.7;1626;0.3849;10;/api/attack;../../../etc/passwd;GET;0;0.3047;94;5;0;0;1;1;2;1;Medium;web;45297.82;34;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 20:29:02;45.155.205.233;/api/sensitive;4252.35;2662.81;4594;0.1913;5;/api/attack;id=1' OR '1'='1;POST;11;0.4852;93;1;0;0;3;1;2;1;Medium;api;21768.18;13;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 07:50:12;5.188.86.45;/search;1016.39;79656.59;1552;0.2831;1;/api/attack;../../../etc/passwd;PUT;0;0.3931;85;3;0;0;3;0;0;1;Medium;api;14372.34;33;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 20:48:09;45.33.22.11;/login;5937.11;20137.06;3145;0.221;10;/api/attack;../../../etc/passwd;POST;0;0.4926;94;3;11;1;2;1;0;1;Medium;web;45817.72;39;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 02:29:08;5.188.86.45;/search;9279.46;21399.21;2680;0.2526;8;/api/attack;../../../etc/passwd;DELETE;0;0.1304;90;5;0;0;2;0;1;0;High;web;9288.08;15;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 12:24:40;80.82.77.139;/search;13852.75;53564.37;3683;0.3388;1;/api/attack;../../../etc/passwd;POST;0;0.3034;100;2;0;0;1;1;1;0;Medium;api;34428.94;14;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 08:52:48;80.82.77.139;/search;18466.26;96712.59;1284;0.2022;3;/api/attack;q=<script>;POST;0;0.3323;73;4;0;0;0;0;1;1;Medium;api;16329.44;44;1;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 00:17:03;94.102.61.78;/search;19801.51;45499.91;3708;0.3141;1;/api/attack;../../../etc/passwd;DELETE;0;0.4893;87;2;0;0;1;1;2;1;High;api;34047.61;11;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 04:06:52;185.165.29.102;/search;9988.43;17907.7;2593;0.097;2;/api/attack;../../../etc/passwd;GET;0;0.3837;90;2;0;0;2;0;2;1;High;api;15599.63;20;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 22:50:51;23.94.38.115;/api/sensitive;5424.55;61817.07;1283;0.0872;10;/api/attack;id=1' OR '1'='1;DELETE;16;0.4889;86;1;0;0;2;0;2;0;Medium;api;13772.2;49;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 22:07:41;80.82.77.139;/search;1086.64;27964.43;2649;0.3191;5;/api/attack;../../../etc/passwd;POST;0;0.4286;95;1;0;0;2;1;0;0;Medium;web;45943.34;16;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 12:00:24;103.45.67.89;/api/sensitive;9041.17;32738.9;4170;0.1077;1;/api/attack;id=1' OR '1'='1;GET;1;0.1556;87;5;0;0;2;1;1;1;High;api;8519.02;21;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 07:32:30;45.142.212.10;/search;7992.81;93192.39;1659;0.3276;4;/api/attack;../../../etc/passwd;GET;0;0.4426;92;2;0;0;3;1;1;0;High;web;29103.01;21;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 11:36:02;45.155.205.233;/search;10206.56;61467.02;4496;0.2678;8;/api/attack;../../../etc/passwd;DELETE;0;0.2646;89;4;0;0;1;1;1;1;High;web;20816.49;15;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 15:06:34;103.45.67.89;/search;15677.16;36504.14;4178;0.3688;10;/api/attack;../../../etc/passwd;PUT;0;0.1946;90;2;0;0;1;0;1;1;High;api;20905.13;47;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 02:29:23;80.82.77.139;/login;7431.28;90008.23;2770;0.0538;8;/api/attack;../../../etc/passwd;GET;0;0.4529;91;3;49;1;3;1;1;1;Medium;api;17637.31;30;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 09:57:16;103.45.67.89;/api/sensitive;10258.74;24188.17;3228;0.3219;6;/api/attack;id=1' OR '1'='1;DELETE;7;0.2491;98;5;0;0;1;1;2;1;Medium;web;36089.4;46;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 03:43:57;80.82.77.139;/api/sensitive;6782.07;55099.48;1011;0.4497;2;/api/attack;id=1' OR '1'='1;GET;10;0.3136;86;4;0;0;1;0;2;1;High;api;14177.52;38;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 06:12:59;45.142.212.10;/api/sensitive;19444.06;34379.81;3464;0.1938;8;/api/attack;id=1' OR '1'='1;PUT;1;0.1962;99;2;0;0;3;0;1;0;Medium;api;8934.63;32;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 06:25:12;45.155.205.233;/search;19827.93;16447.54;1561;0.1911;1;/api/attack;../../../etc/passwd;GET;0;0.1117;89;3;0;0;1;1;0;0;Medium;api;27501.32;39;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 18:28:17;5.188.86.45;/search;17213.67;3131.99;1739;0.2792;8;/api/attack;../../../etc/passwd;DELETE;0;0.1407;93;2;0;0;0;0;2;1;High;api;33484.09;27;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 08:13:27;185.130.5.253;/login;9293.73;60951.94;2552;0.1158;6;/api/attack;../../../etc/passwd;PUT;0;0.4732;80;3;17;1;2;0;2;1;High;web;46846.22;44;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 19:17:44;5.188.86.45;/search;712.61;48922.39;4120;0.4468;1;/api/attack;q=<script>;PUT;0;0.3323;86;3;0;0;3;1;2;0;High;web;8660.92;47;1;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 09:40:14;80.82.77.139;/search;2060.06;22036.49;1440;0.1081;9;/api/attack;../../../etc/passwd;DELETE;0;0.4885;94;1;0;0;3;0;2;0;Medium;web;32466.0;34;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 22:52:15;45.155.205.233;/search;14112.35;2693.88;3937;0.2429;6;/api/attack;../../../etc/passwd;PUT;0;0.2167;88;4;0;0;2;0;0;1;Medium;api;25110.45;45;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 13:42:24;94.102.61.78;/search;19898.17;54381.7;2230;0.1171;7;/api/attack;../../../etc/passwd;POST;0;0.2338;99;1;0;0;0;0;0;0;Medium;web;40622.5;22;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 15:32:24;94.102.61.78;/search;17612.4;66101.74;4280;0.2519;3;/api/attack;../../../etc/passwd;DELETE;0;0.101;92;1;0;0;0;1;1;0;Medium;api;25944.15;49;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 07:20:58;5.188.86.45;/api/sensitive;5285.3;79876.15;2215;0.2001;1;/api/attack;id=1' OR '1'='1;POST;8;0.4439;89;4;0;0;2;1;2;1;High;web;22226.37;41;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 01:37:16;185.165.29.102;/search;6878.47;68165.81;4805;0.261;1;/api/attack;../../../etc/passwd;DELETE;0;0.499;93;5;0;0;2;0;1;1;High;api;42877.51;41;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 07:19:02;23.94.38.115;/search;2111.54;47377.67;1158;0.3897;5;/api/attack;../../../etc/passwd;GET;0;0.3673;85;3;0;0;1;0;0;1;High;web;5559.84;12;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 21:56:55;45.33.22.11;/search;4545.62;15681.04;1568;0.4886;6;/api/attack;../../../etc/passwd;PUT;0;0.2032;91;2;0;0;0;1;1;1;Medium;api;5840.36;44;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 16:35:07;45.33.22.11;/search;5236.81;42087.82;532;0.4987;9;/api/attack;q=<script>;DELETE;0;0.1998;76;5;0;0;0;1;1;1;High;web;9278.34;32;1;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 02:05:37;94.102.61.78;/search;19511.69;9940.28;4680;0.1118;3;/api/attack;../../../etc/passwd;POST;0;0.1782;87;3;0;0;0;1;1;1;Medium;api;35011.38;13;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 18:01:15;80.82.77.139;/search;18273.95;80445.75;4934;0.4367;6;/api/attack;../../../etc/passwd;GET;0;0.3098;93;2;0;0;1;1;1;0;High;web;42948.01;46;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 11:30:39;185.130.5.253;/search;15956.54;68807.97;2631;0.0588;4;/api/attack;../../../etc/passwd;DELETE;0;0.4394;87;4;0;0;0;0;1;0;Medium;api;46072.27;41;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 14:50:45;45.33.22.11;/login;18322.07;8978.25;2246;0.4075;1;/api/attack;../../../etc/passwd;PUT;0;0.2636;89;1;47;1;0;0;1;0;Medium;api;31381.63;42;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 22:12:49;103.45.67.89;/search;16714.02;40045.09;4083;0.1765;8;/api/attack;q=<script>;POST;0;0.2426;90;5;0;0;3;1;2;1;Medium;web;40429.9;47;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 02:17:05;5.188.86.45;/search;17833.33;75462.6;2008;0.1;8;/api/attack;../../../etc/passwd;POST;0;0.3371;99;5;0;0;3;1;1;0;High;web;29514.09;47;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 14:27:16;45.142.212.10;/search;535.77;53340.24;1164;0.4118;4;/api/attack;../../../etc/passwd;GET;0;0.4519;90;4;0;0;2;0;0;1;High;web;10767.98;45;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 11:37:18;23.94.38.115;/api/sensitive;8419.31;54971.12;2429;0.3661;1;/api/attack;id=1' OR '1'='1;PUT;18;0.3066;96;5;0;0;3;0;0;1;High;web;33696.16;17;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 07:31:30;45.142.212.10;/search;15294.26;24962.28;645;0.1441;4;/api/attack;../../../etc/passwd;GET;0;0.1557;91;4;0;0;0;1;2;1;Medium;api;42297.28;37;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 04:50:15;103.45.67.89;/login;17360.97;6691.68;4466;0.1695;8;/api/attack;../../../etc/passwd;PUT;0;0.3444;87;2;26;1;0;1;0;1;Medium;api;18643.57;19;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 14:21:13;5.188.86.45;/search;7896.69;79310.13;4965;0.3043;4;/api/attack;../../../etc/passwd;POST;0;0.3934;94;5;0;0;3;0;0;0;High;api;38978.07;19;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 14:49:54;185.130.5.253;/api/sensitive;15045.63;3164.01;1387;0.4642;2;/api/attack;id=1' OR '1'='1;GET;20;0.3376;90;5;0;0;2;0;0;1;High;web;49736.0;13;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 12:16:45;45.142.212.10;/login;12044.1;87757.37;1243;0.4504;6;/api/attack;../../../etc/passwd;DELETE;0;0.4208;94;3;11;1;0;1;1;1;High;api;22653.33;28;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 10:05:30;80.82.77.139;/search;16912.77;30827.47;1821;0.1675;2;/api/attack;q=<script>;DELETE;0;0.4064;87;3;0;0;1;0;0;1;Medium;api;18413.48;10;1;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-08 02:44:16;45.142.212.10;/api/sensitive;11938.31;8070.26;4067;0.1378;6;/api/attack;id=1' OR '1'='1;PUT;12;0.3631;99;4;0;0;2;1;0;1;High;api;13545.93;15;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 03:36:13;45.142.212.10;/search;8777.11;40122.06;1484;0.0919;6;/api/attack;q=<script>;POST;0;0.4753;77;3;0;0;2;0;0;0;High;web;16086.98;19;1;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 03:10:40;185.130.5.253;/search;13688.24;87960.64;1291;0.0739;4;/api/attack;q=<script>;POST;0;0.4014;78;4;0;0;1;0;2;1;High;api;21638.16;39;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-07 17:59:07;103.45.67.89;/search;6086.13;30184.57;1541;0.3577;6;/api/attack;../../../etc/passwd;POST;0;0.4275;88;1;0;0;0;1;0;0;Medium;api;34736.79;26;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 11:41:00;45.142.212.10;/search;8025.12;7359.91;4784;0.231;6;/api/attack;../../../etc/passwd;DELETE;0;0.4913;90;5;0;0;0;1;0;0;Medium;web;16267.69;39;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 12:57:25;103.45.67.89;/search;5814.8;43652.46;4944;0.0723;5;/api/attack;../../../etc/passwd;PUT;0;0.3153;99;5;0;0;3;1;0;0;High;api;22278.08;24;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 01:06:07;5.188.86.45;/api/sensitive;17222.82;22294.66;3071;0.1498;10;/api/attack;id=1' OR '1'='1;DELETE;6;0.2542;88;4;0;0;1;0;0;1;Medium;api;30523.66;49;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 13:36:49;185.130.5.253;/search;1671.87;57272.55;3266;0.1313;8;/api/attack;../../../etc/passwd;DELETE;0;0.4506;92;5;0;0;2;1;1;0;Medium;api;8816.07;22;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 00:41:26;23.94.38.115;/search;17790.75;99815.83;1701;0.1154;5;/api/attack;../../../etc/passwd;POST;0;0.4525;94;4;0;0;0;0;0;0;High;web;34188.21;44;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 18:57:33;45.142.212.10;/search;3579.16;97853.54;2812;0.463;4;/api/attack;../../../etc/passwd;POST;0;0.1129;100;5;0;0;0;1;1;0;High;web;46393.86;33;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 23:42:32;185.130.5.253;/search;8368.54;36563.86;1375;0.1041;5;/api/attack;../../../etc/passwd;DELETE;0;0.1465;93;5;0;0;3;1;1;0;High;api;24024.58;25;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 06:41:45;103.45.67.89;/login;1083.68;56990.32;956;0.1467;7;/api/attack;../../../etc/passwd;PUT;0;0.4527;83;4;38;1;1;0;1;0;Medium;api;6159.23;37;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 23:48:04;45.142.212.10;/api/sensitive;3532.08;39701.55;1574;0.0868;4;/api/attack;id=1' OR '1'='1;GET;16;0.1192;99;5;0;0;3;1;0;1;Medium;api;19593.87;31;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 20:55:32;45.155.205.233;/api/sensitive;6701.22;51759.67;2242;0.2455;5;/api/attack;id=1' OR '1'='1;POST;8;0.2124;88;3;0;0;2;0;2;1;Medium;api;38518.52;15;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 06:59:07;23.94.38.115;/search;2008.88;61266.81;1853;0.1336;3;/api/attack;q=<script>;PUT;0;0.4728;83;2;0;0;3;1;2;1;Medium;api;29031.92;26;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 05:18:08;45.155.205.233;/search;17841.06;68385.69;3123;0.4329;3;/api/attack;q=<script>;PUT;0;0.4145;78;2;0;0;1;0;2;1;High;web;13787.58;45;0;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-07 19:23:02;45.142.212.10;/api/sensitive;19857.0;83847.52;4498;0.3113;1;/api/attack;id=1' OR '1'='1;POST;11;0.1843;94;5;0;0;1;1;0;0;High;api;15526.42;24;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 08:37:24;45.33.22.11;/search;18295.37;80437.91;999;0.1843;10;/api/attack;../../../etc/passwd;POST;0;0.283;88;5;0;0;1;1;1;0;High;api;10422.21;35;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 12:57:14;80.82.77.139;/search;664.24;92508.84;606;0.3733;6;/api/attack;../../../etc/passwd;POST;0;0.2731;94;5;0;0;3;0;1;1;Medium;api;37218.45;38;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 13:47:21;185.165.29.102;/search;2978.0;38168.25;4350;0.0828;3;/api/attack;q=<script>;POST;0;0.4516;70;3;0;0;0;0;2;1;High;api;46585.31;24;1;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 07:40:29;45.155.205.233;/login;4427.15;30407.95;2002;0.364;1;/api/attack;../../../etc/passwd;PUT;0;0.2724;86;2;24;1;2;0;2;1;Medium;api;46724.62;49;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 11:31:42;45.33.22.11;/login;19283.09;47284.0;2513;0.2298;10;/api/attack;../../../etc/passwd;POST;0;0.4112;81;2;42;1;0;1;2;1;High;web;6155.81;27;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 08:22:14;5.188.86.45;/api/sensitive;16218.48;34813.03;4543;0.4376;7;/api/attack;id=1' OR '1'='1;DELETE;7;0.2757;90;4;0;0;2;0;2;1;Medium;api;47556.8;27;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 07:17:28;5.188.86.45;/search;9954.84;56882.3;1003;0.3258;3;/api/attack;../../../etc/passwd;POST;0;0.3067;90;2;0;0;2;1;0;0;Medium;api;26942.48;39;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 09:55:39;23.94.38.115;/search;15298.87;85537.36;2343;0.1813;1;/api/attack;../../../etc/passwd;POST;0;0.4939;88;4;0;0;3;0;0;0;High;api;40996.2;12;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 02:05:32;94.102.61.78;/search;659.89;36052.2;2782;0.0601;10;/api/attack;../../../etc/passwd;DELETE;0;0.196;98;5;0;0;3;1;0;1;High;api;44256.12;49;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 01:49:32;45.142.212.10;/search;15399.26;63107.44;2152;0.2258;2;/api/attack;q=<script>;DELETE;0;0.4416;71;1;0;0;1;0;0;1;Medium;web;30176.83;44;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-07 23:17:28;80.82.77.139;/search;18098.14;34881.01;2493;0.1425;6;/api/attack;../../../etc/passwd;PUT;0;0.1239;86;4;0;0;3;0;2;0;Medium;web;43404.04;29;1;HIGH;attack;simulated_attack
+DDoS;2026-05-07 22:27:55;23.94.38.115;/search;2776.79;12215.29;2855;0.0559;10;/api/attack;../../../etc/passwd;POST;0;0.3743;85;1;0;0;1;1;0;0;High;api;43640.27;23;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 20:49:31;45.142.212.10;/search;19633.22;92356.13;2930;0.4607;10;/api/attack;q=<script>;DELETE;0;0.3177;80;4;0;0;1;0;2;1;High;api;33291.57;47;1;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 08:01:03;103.45.67.89;/login;17120.42;71749.83;2898;0.0583;1;/api/attack;../../../etc/passwd;GET;0;0.4662;84;5;36;1;2;0;0;0;Medium;api;38545.47;41;0;HIGH;attack;simulated_attack
+DDoS;2026-05-07 15:55:56;23.94.38.115;/search;9828.31;80326.1;2874;0.2435;9;/api/attack;../../../etc/passwd;POST;0;0.128;98;1;0;0;1;1;2;0;High;api;7729.28;47;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 01:01:30;5.188.86.45;/search;4967.79;24965.9;1840;0.4511;10;/api/attack;../../../etc/passwd;DELETE;0;0.4388;86;4;0;0;0;0;0;0;Medium;api;17274.1;11;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 01:05:04;5.188.86.45;/search;3172.4;90851.84;4626;0.4687;2;/api/attack;../../../etc/passwd;POST;0;0.2207;100;1;0;0;2;0;0;0;Medium;web;31499.61;44;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 02:41:04;5.188.86.45;/search;17033.98;86240.33;1859;0.2489;7;/api/attack;../../../etc/passwd;DELETE;0;0.4366;90;2;0;0;0;0;1;1;Medium;api;24852.42;42;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 13:40:17;103.45.67.89;/search;2406.97;80135.59;3057;0.1791;8;/api/attack;q=<script>;DELETE;0;0.1358;77;1;0;0;1;1;0;0;Medium;web;16509.69;13;0;MEDIUM;attack;simulated_attack
+XSS;2026-05-08 05:34:40;80.82.77.139;/search;12828.9;37103.85;3231;0.1411;8;/api/attack;q=<script>;PUT;0;0.1789;73;1;0;0;3;0;1;0;Medium;web;29810.12;11;1;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 10:26:52;45.155.205.233;/login;18118.59;14169.01;1621;0.3154;6;/api/attack;../../../etc/passwd;POST;0;0.1556;95;5;28;1;0;0;1;0;Medium;web;23622.21;44;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 03:05:25;5.188.86.45;/search;9163.51;15836.04;1829;0.0545;5;/api/attack;../../../etc/passwd;DELETE;0;0.2248;87;3;0;0;3;1;1;1;Medium;web;45479.8;38;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 00:45:47;185.130.5.253;/search;9177.35;85510.63;1061;0.4015;3;/api/attack;../../../etc/passwd;GET;0;0.2095;97;5;0;0;0;1;2;1;High;web;22200.15;23;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 16:29:25;5.188.86.45;/search;8606.31;77334.3;1393;0.351;8;/api/attack;q=<script>;DELETE;0;0.1972;81;1;0;0;1;1;1;0;Medium;api;6871.33;48;0;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 11:32:12;45.155.205.233;/search;3762.36;49623.66;4514;0.1967;9;/api/attack;../../../etc/passwd;POST;0;0.1302;92;4;0;0;0;0;0;0;High;api;18426.78;48;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 05:37:31;103.45.67.89;/search;15005.72;88957.99;2416;0.0569;3;/api/attack;q=<script>;POST;0;0.4775;82;2;0;0;1;1;2;1;High;web;11796.8;36;0;MEDIUM;attack;simulated_attack
+Brute Force;2026-05-08 01:53:55;80.82.77.139;/login;7020.21;14389.17;4391;0.2131;6;/api/attack;../../../etc/passwd;PUT;0;0.1478;81;2;25;1;3;0;2;0;Medium;web;29596.0;17;1;HIGH;attack;simulated_attack
+DDoS;2026-05-07 19:07:41;45.33.22.11;/search;10461.14;6412.61;2176;0.1181;7;/api/attack;../../../etc/passwd;GET;0;0.3148;93;4;0;0;2;1;1;0;High;web;31938.69;31;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 14:48:43;185.130.5.253;/search;14113.95;65153.54;4208;0.1035;4;/api/attack;../../../etc/passwd;GET;0;0.3699;88;2;0;0;0;0;1;0;Medium;web;31968.67;24;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 04:41:42;23.94.38.115;/search;3213.22;96741.7;502;0.1916;8;/api/attack;q=<script>;GET;0;0.4187;86;2;0;0;3;0;2;0;High;web;18816.25;39;0;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 02:04:30;5.188.86.45;/search;5979.19;87582.39;4083;0.1564;5;/api/attack;../../../etc/passwd;PUT;0;0.4326;88;1;0;0;1;1;1;1;Medium;web;14047.73;45;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 11:43:47;103.45.67.89;/search;11201.66;67307.07;2081;0.4042;5;/api/attack;../../../etc/passwd;DELETE;0;0.1473;88;4;0;0;0;0;0;0;High;api;24695.43;13;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 00:32:41;45.142.212.10;/search;15149.07;85067.87;1191;0.4923;5;/api/attack;../../../etc/passwd;POST;0;0.2932;89;1;0;0;3;1;1;0;High;api;14139.56;28;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 01:33:15;45.155.205.233;/search;1412.16;43012.33;2754;0.2442;7;/api/attack;q=<script>;GET;0;0.2209;74;1;0;0;0;1;0;0;Medium;api;38616.73;17;0;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-08 06:49:40;23.94.38.115;/api/sensitive;14269.49;57154.9;1454;0.2063;5;/api/attack;id=1' OR '1'='1;POST;8;0.2954;88;1;0;0;2;0;2;0;Medium;web;29457.03;42;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 04:39:14;185.165.29.102;/login;12588.66;28834.55;1494;0.158;6;/api/attack;../../../etc/passwd;DELETE;0;0.4792;93;2;12;1;2;0;2;1;High;api;29362.67;21;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 12:23:11;5.188.86.45;/api/sensitive;7490.33;47936.93;3921;0.2078;4;/api/attack;id=1' OR '1'='1;GET;11;0.1596;96;3;0;0;1;1;1;1;Medium;api;22704.41;27;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 09:26:49;45.142.212.10;/search;17344.72;80398.94;2564;0.0573;10;/api/attack;../../../etc/passwd;DELETE;0;0.1302;90;3;0;0;3;1;2;1;Medium;api;40627.08;34;1;HIGH;attack;simulated_attack
+DDoS;2026-05-07 17:03:24;103.45.67.89;/search;9411.56;2922.85;3929;0.346;4;/api/attack;../../../etc/passwd;POST;0;0.2691;89;1;0;0;3;0;0;1;Medium;web;16071.1;14;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 10:35:37;185.130.5.253;/search;4248.69;73355.04;4497;0.4232;8;/api/attack;../../../etc/passwd;POST;0;0.2121;93;1;0;0;1;1;2;0;High;api;22374.37;37;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 16:06:46;5.188.86.45;/search;10440.9;9656.12;3887;0.3908;10;/api/attack;q=<script>;PUT;0;0.2177;72;4;0;0;1;1;1;1;High;web;7796.21;45;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-07 21:10:20;94.102.61.78;/search;6890.6;50481.52;3721;0.0721;4;/api/attack;../../../etc/passwd;POST;0;0.448;95;5;0;0;1;0;0;1;High;api;5964.97;48;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 13:08:09;45.142.212.10;/login;19634.29;23338.97;4216;0.1459;9;/api/attack;../../../etc/passwd;GET;0;0.3788;83;2;13;1;3;0;1;1;High;api;46735.01;12;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 06:11:27;45.142.212.10;/login;13156.27;55248.69;3461;0.2422;10;/api/attack;../../../etc/passwd;DELETE;0;0.3912;87;5;34;1;1;0;2;1;Medium;web;20738.93;35;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 02:17:31;185.165.29.102;/search;1238.93;44581.83;2411;0.1376;8;/api/attack;../../../etc/passwd;GET;0;0.4589;95;5;0;0;1;0;2;1;Medium;web;49829.43;20;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 02:43:14;23.94.38.115;/login;14656.28;46314.88;2395;0.2481;7;/api/attack;../../../etc/passwd;GET;0;0.1007;81;3;12;1;2;1;1;1;Medium;web;23553.67;28;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 05:43:04;94.102.61.78;/login;18818.26;3501.21;1560;0.325;1;/api/attack;../../../etc/passwd;DELETE;0;0.4674;83;4;46;1;1;1;0;1;Medium;web;35105.27;33;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 09:46:48;45.33.22.11;/search;15341.4;10284.7;4264;0.3854;8;/api/attack;q=<script>;POST;0;0.2637;70;5;0;0;0;0;2;1;Medium;api;26632.43;42;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 13:01:40;185.165.29.102;/search;1888.95;36225.13;1790;0.3215;8;/api/attack;../../../etc/passwd;DELETE;0;0.4211;85;2;0;0;2;0;0;0;Medium;web;11765.76;28;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 10:15:39;94.102.61.78;/search;15579.6;17619.83;4419;0.2822;10;/api/attack;q=<script>;DELETE;0;0.4956;90;2;0;0;0;0;0;0;High;api;19593.75;42;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 14:23:07;103.45.67.89;/search;2334.4;2035.75;3114;0.0696;10;/api/attack;../../../etc/passwd;GET;0;0.1506;87;3;0;0;2;1;1;1;Medium;api;31322.11;36;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 11:33:09;103.45.67.89;/search;12549.14;71824.54;2615;0.344;5;/api/attack;../../../etc/passwd;DELETE;0;0.2578;96;5;0;0;1;0;1;1;Medium;web;15387.7;17;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 06:45:08;45.155.205.233;/search;14258.39;15030.4;4790;0.3704;10;/api/attack;../../../etc/passwd;POST;0;0.1711;93;4;0;0;1;1;1;0;High;web;29290.6;41;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 19:30:52;80.82.77.139;/api/sensitive;5972.75;60830.58;1240;0.1481;9;/api/attack;id=1' OR '1'='1;DELETE;1;0.2419;100;3;0;0;3;1;0;1;High;api;10768.63;17;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 13:01:11;185.165.29.102;/search;3228.0;53546.84;3608;0.4972;2;/api/attack;../../../etc/passwd;PUT;0;0.228;88;1;0;0;1;0;1;1;Medium;web;49577.02;15;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 10:48:12;45.142.212.10;/api/sensitive;5936.18;89160.45;4316;0.0956;9;/api/attack;id=1' OR '1'='1;POST;16;0.4922;100;4;0;0;3;1;0;1;Medium;web;12411.31;35;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 15:33:43;185.165.29.102;/search;18077.2;73262.24;4426;0.3676;1;/api/attack;../../../etc/passwd;GET;0;0.1558;96;5;0;0;3;1;0;1;High;web;35273.68;15;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 06:43:00;185.165.29.102;/login;7270.87;45764.49;3420;0.22;1;/api/attack;../../../etc/passwd;PUT;0;0.2321;92;3;39;1;1;1;0;0;High;web;9027.34;12;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 04:02:58;45.33.22.11;/login;8672.43;11755.11;4717;0.0528;2;/api/attack;../../../etc/passwd;GET;0;0.2189;94;4;40;1;0;0;1;1;Medium;web;27943.91;22;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 17:51:14;45.142.212.10;/api/sensitive;2295.6;94223.38;3702;0.3125;10;/api/attack;id=1' OR '1'='1;POST;10;0.2349;96;2;0;0;1;1;2;0;Medium;web;15008.39;25;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 12:25:45;94.102.61.78;/login;7659.83;19285.7;4858;0.3056;6;/api/attack;../../../etc/passwd;PUT;0;0.2216;86;5;38;1;2;1;1;1;High;api;35881.67;41;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 20:29:13;185.165.29.102;/login;9007.55;5498.0;2401;0.2478;8;/api/attack;../../../etc/passwd;PUT;0;0.2588;82;4;31;1;0;1;0;1;High;web;8621.01;32;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 23:23:49;185.130.5.253;/login;2833.56;11804.11;4732;0.3726;6;/api/attack;../../../etc/passwd;GET;0;0.14;92;4;36;1;3;0;1;0;Medium;api;18247.79;37;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 02:05:21;103.45.67.89;/login;10153.84;81240.05;2523;0.3314;6;/api/attack;../../../etc/passwd;DELETE;0;0.1804;92;5;14;1;2;1;1;0;Medium;api;44078.46;37;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 05:17:20;45.155.205.233;/search;5944.29;38588.32;2322;0.1677;4;/api/attack;q=<script>;GET;0;0.1638;76;2;0;0;1;0;2;1;High;api;7477.68;42;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 01:20:05;80.82.77.139;/search;12415.39;14906.49;606;0.1585;4;/api/attack;../../../etc/passwd;GET;0;0.1594;96;1;0;0;3;1;1;1;High;api;44034.32;45;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 04:13:29;185.130.5.253;/api/sensitive;13407.42;69342.58;2936;0.1873;10;/api/attack;id=1' OR '1'='1;DELETE;4;0.4723;93;3;0;0;2;1;1;1;High;web;9532.8;31;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 05:49:25;103.45.67.89;/api/sensitive;13600.87;67915.52;4105;0.4917;5;/api/attack;id=1' OR '1'='1;GET;17;0.4348;100;1;0;0;1;0;0;1;High;web;10011.95;31;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 15:43:02;185.130.5.253;/search;5968.27;36999.8;3655;0.2193;5;/api/attack;../../../etc/passwd;POST;0;0.2157;89;1;0;0;2;1;0;1;High;web;17782.32;25;1;HIGH;attack;simulated_attack
+Path Traversal;2026-05-08 09:07:49;103.45.67.89;/search;19294.94;51666.04;667;0.324;5;/api/attack;../../../etc/passwd;PUT;0;0.4741;93;1;0;0;3;0;1;1;High;web;13330.39;50;0;HIGH;attack;simulated_attack
+DDoS;2026-05-08 09:23:33;185.165.29.102;/search;16342.76;42797.56;3768;0.1744;1;/api/attack;../../../etc/passwd;GET;0;0.4905;97;5;0;0;2;0;1;1;High;api;24262.76;15;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 07:38:06;103.45.67.89;/login;9195.42;42984.38;1905;0.3594;9;/api/attack;../../../etc/passwd;PUT;0;0.2768;88;3;40;1;0;1;1;0;Medium;api;8368.37;30;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 10:19:31;185.165.29.102;/api/sensitive;15026.06;57289.54;1149;0.3036;4;/api/attack;id=1' OR '1'='1;PUT;3;0.3868;88;3;0;0;3;1;1;0;High;api;24644.68;29;1;HIGH;attack;simulated_attack
+DDoS;2026-05-07 22:27:57;185.165.29.102;/search;9043.26;99048.06;4700;0.2055;1;/api/attack;../../../etc/passwd;DELETE;0;0.415;98;4;0;0;1;0;1;1;Medium;api;13031.7;40;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 02:50:08;103.45.67.89;/api/sensitive;6846.66;7405.98;2856;0.4861;2;/api/attack;id=1' OR '1'='1;PUT;11;0.1489;85;2;0;0;1;1;2;0;High;web;44651.69;16;1;HIGH;attack;simulated_attack
+XSS;2026-05-07 23:39:12;23.94.38.115;/search;19989.31;55631.98;509;0.2905;3;/api/attack;q=<script>;GET;0;0.167;85;3;0;0;2;1;0;1;High;web;23909.1;42;0;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 06:52:31;45.155.205.233;/search;19803.97;38468.35;3828;0.3141;4;/api/attack;../../../etc/passwd;GET;0;0.1386;89;1;0;0;0;0;0;1;High;api;35550.54;28;1;HIGH;attack;simulated_attack
+DDoS;2026-05-08 05:54:45;45.142.212.10;/search;9207.87;75476.64;3872;0.4511;3;/api/attack;../../../etc/passwd;GET;0;0.1287;91;2;0;0;1;1;0;0;High;web;23138.29;47;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 19:05:01;23.94.38.115;/login;18328.51;64392.41;1925;0.0828;6;/api/attack;../../../etc/passwd;POST;0;0.2492;87;4;46;1;0;1;2;0;High;web;38252.57;16;1;HIGH;attack;simulated_attack
+DDoS;2026-05-07 23:42:26;45.142.212.10;/search;19995.48;75240.6;1471;0.0835;3;/api/attack;../../../etc/passwd;PUT;0;0.4211;88;3;0;0;1;1;2;0;Medium;api;6991.09;13;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 04:59:01;45.155.205.233;/api/sensitive;9046.77;76604.19;2281;0.4549;5;/api/attack;id=1' OR '1'='1;GET;16;0.4833;85;5;0;0;2;1;2;1;High;api;29547.86;27;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-07 21:51:43;5.188.86.45;/api/sensitive;1902.18;48340.48;4755;0.2115;9;/api/attack;id=1' OR '1'='1;DELETE;13;0.1288;100;3;0;0;0;0;2;1;Medium;web;31295.03;17;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 00:26:32;45.142.212.10;/search;16431.92;68497.76;3604;0.2551;7;/api/attack;q=<script>;POST;0;0.4363;89;5;0;0;2;1;0;1;Medium;web;25846.44;35;1;MEDIUM;attack;simulated_attack
+DDoS;2026-05-08 00:10:37;185.130.5.253;/search;8822.8;71053.69;1495;0.4558;7;/api/attack;../../../etc/passwd;DELETE;0;0.4832;97;1;0;0;2;1;1;0;Medium;web;36805.17;33;1;HIGH;attack;simulated_attack
+Brute Force;2026-05-08 01:03:32;103.45.67.89;/login;15852.62;47074.23;2346;0.4664;6;/api/attack;../../../etc/passwd;PUT;0;0.1246;90;3;44;1;0;1;0;1;Medium;web;20692.58;23;0;HIGH;attack;simulated_attack
+Brute Force;2026-05-07 22:43:12;94.102.61.78;/login;4342.84;53083.2;4950;0.3861;5;/api/attack;../../../etc/passwd;GET;0;0.2927;92;5;17;1;3;0;0;0;Medium;api;27820.57;42;1;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 12:51:29;45.155.205.233;/api/sensitive;509.02;43348.94;4128;0.1339;7;/api/attack;id=1' OR '1'='1;DELETE;10;0.1311;95;2;0;0;2;1;1;0;Medium;api;28382.6;34;0;HIGH;attack;simulated_attack
+XSS;2026-05-07 17:17:29;185.130.5.253;/search;6370.44;38193.26;1342;0.4744;4;/api/attack;q=<script>;GET;0;0.1224;89;4;0;0;2;1;2;0;Medium;api;11904.68;26;1;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-08 11:19:58;45.33.22.11;/api/sensitive;2794.08;9042.21;1654;0.4314;10;/api/attack;id=1' OR '1'='1;GET;9;0.2606;89;5;0;0;2;1;2;0;Medium;api;43855.1;39;1;HIGH;attack;simulated_attack
+XSS;2026-05-08 00:55:13;45.33.22.11;/search;1936.5;3653.54;936;0.0577;1;/api/attack;q=<script>;DELETE;0;0.137;85;2;0;0;2;1;1;0;High;api;33511.86;38;0;MEDIUM;attack;simulated_attack
+Path Traversal;2026-05-08 12:40:52;45.33.22.11;/search;18094.59;22864.09;1960;0.3605;3;/api/attack;../../../etc/passwd;DELETE;0;0.1231;92;2;0;0;3;1;0;1;High;web;35099.42;11;0;HIGH;attack;simulated_attack
+SQL Injection;2026-05-08 00:06:29;185.165.29.102;/api/sensitive;637.43;31230.37;1730;0.2366;3;/api/attack;id=1' OR '1'='1;PUT;11;0.106;92;1;0;0;2;0;2;1;Medium;web;36507.36;42;0;HIGH;attack;simulated_attack
+Path Traversal;2026-05-07 18:08:04;185.165.29.102;/search;6007.0;32201.3;678;0.408;1;/api/attack;../../../etc/passwd;DELETE;0;0.4867;85;3;0;0;3;1;2;0;High;api;34724.04;19;0;HIGH;attack;simulated_attack
+XSS;2026-05-08 04:00:52;45.142.212.10;/search;10501.18;37739.5;3548;0.2913;8;/api/attack;q=<script>;GET;0;0.2524;80;2;0;0;3;1;2;0;High;web;29369.66;43;0;MEDIUM;attack;simulated_attack
+SQL Injection;2026-05-08 12:20:45;103.45.67.89;/api/sensitive;6044.38;17181.15;2723;0.1727;9;/api/attack;id=1' OR '1'='1;DELETE;7;0.3772;98;5;0;0;1;0;2;1;High;web;25325.52;10;0;HIGH;attack;simulated_attack

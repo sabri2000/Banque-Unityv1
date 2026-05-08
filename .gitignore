@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 *.log
 *.pkl
 *.joblib
@@ -5,3 +6,17 @@ __pycache__/
 .env
 venv/
 node_modules/
+=======
+__pycache__/
+*.pyc
+.env
+venv/
+node_modules/
+
+cybershield_model.pkl
+cybershield_scaler.pkl
+cybershield_encoders.pkl
+
+logs/
+*.log
+>>>>>>> 9568817d3f5bbb133c3a4973780a937c4824fb60
